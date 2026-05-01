@@ -1,0 +1,97 @@
+name: 🐛 Bug report
+description: Something is broken or behaving unexpectedly
+title: "[bug] <one-line summary>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing. Code bugs (crashes, wrong output, integration failures) only.
+
+        - For score disagreements on existing fixtures → use [Score correction](score_correction.yml).
+        - For PRDs Aegis scored wrong → use [Fixture submission](fixture_submission.yml).
+        - For security issues → email the maintainer privately, do not file here.
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug. Include the exact command / API call you ran.
+      placeholder: |
+        Running `python -m eval.runner --mode rules_only` raised a TypeError on fixture A03.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Commands, env vars (redact API keys), inputs. The minimum that triggers the bug.
+      placeholder: |
+        1. `git checkout <commit-sha>`
+        2. `pip install -r requirements.txt`
+        3. `python -m eval.runner --mode rules_only`
+        4. See traceback below
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback / logs
+      description: Full Python traceback or relevant log lines. **Redact API keys before pasting.**
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: aegis_version
+    attributes:
+      label: Aegis commit SHA
+      description: "Run: `git rev-parse HEAD`"
+      placeholder: "abc1234"
+    validations:
+      required: true
+
+  - type: input
+    id: python_version
+    attributes:
+      label: Python version
+      description: "Run: `python --version`"
+      placeholder: "3.11.7"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Windows 11 / macOS 14.2 / Ubuntu 22.04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Which LLM path were you using?
+      options:
+        - "rules_only (no LLM)"
+        - "scan-only (no LLM)"
+        - "Local Ollama"
+        - "Groq"
+        - "OpenRouter"
+        - "Gemini"
+        - "OpenAI"
+        - "Anthropic"
+        - "Azure OpenAI"
+        - "Other / not sure"
+    validations:
+      required: true

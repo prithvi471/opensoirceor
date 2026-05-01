@@ -1,0 +1,614 @@
+📋 Eval set: 50 fixtures
+⚙️  Mode: LLM analysis (groq/llama-3.3-70b-versatile)
+
+🔍 Scoring 50 fixtures...
+  [ 1/50] ✓ A01_incomplete_stub.v0                   score=  1 expected=0-24
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [ 2/50] ✓ A01_incomplete_stub.v1                   score=  0 expected=0-24
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [ 3/50] ✓ A01_incomplete_stub.v2                   score=  0 expected=0-24
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [ 4/50] ✓ A01_incomplete_stub.v3                   score=  0 expected=0-24
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [ 5/50] ✓ A01_incomplete_stub.v4                   score=  0 expected=0-24
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [ 6/50] ✗ A02_poor_vague_throughout.v0             score=  0 expected=25-39
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [ 7/50] ✗ A02_poor_vague_throughout.v1             score=  0 expected=25-39
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [ 8/50] ✗ A02_poor_vague_throughout.v2             score=  0 expected=25-39
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [ 9/50] ✗ A02_poor_vague_throughout.v3             score=  0 expected=25-39
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [10/50] ✗ A02_poor_vague_throughout.v4             score=  0 expected=25-39
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [11/50] ✗ A03_weak_basic_structure.v0              score=  0 expected=40-54
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [12/50] ✗ A03_weak_basic_structure.v1              score=  0 expected=40-54
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [13/50] ✗ A03_weak_basic_structure.v2              score=  0 expected=40-54
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [14/50] ✗ A03_weak_basic_structure.v3              score=  0 expected=40-54
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [15/50] ✗ A03_weak_basic_structure.v4              score=  0 expected=40-54
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [16/50] ✗ A04_adequate_most_sections.v0            score=  0 expected=55-69
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [17/50] ✗ A04_adequate_most_sections.v1            score=  0 expected=55-69
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [18/50] ✗ A04_adequate_most_sections.v2            score=  0 expected=55-69
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [19/50] ✗ A04_adequate_most_sections.v3            score=  0 expected=55-69
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [20/50] ✗ A04_adequate_most_sections.v4            score=  0 expected=55-69
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [21/50] ✗ A05_strong_evidence_backed.v0            score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [22/50] ✗ A05_strong_evidence_backed.v1            score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [23/50] ✗ A05_strong_evidence_backed.v2            score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [24/50] ✗ A05_strong_evidence_backed.v3            score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [25/50] ✗ A05_strong_evidence_backed.v4            score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [26/50] ✗ A06_exceptional_executive_ready.v0       score=  0 expected=85-100
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [27/50] ✗ A06_exceptional_executive_ready.v1       score=  0 expected=85-100
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [28/50] ✗ A06_exceptional_executive_ready.v2       score=  0 expected=85-100
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [29/50] ✗ A06_exceptional_executive_ready.v3       score=  0 expected=85-100
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [30/50] ✗ A06_exceptional_executive_ready.v4       score=  0 expected=85-100
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [31/50] ✗ A07_finserv_mnpi_aware.v0                score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [32/50] ✗ A07_finserv_mnpi_aware.v1                score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [33/50] ✗ A07_finserv_mnpi_aware.v2                score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [34/50] ✗ A07_finserv_mnpi_aware.v3                score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [35/50] ✗ A07_finserv_mnpi_aware.v4                score=  0 expected=70-84
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [36/50] ✗ A08_it_services_engagement.v0            score=  0 expected=55-74
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [37/50] ✗ A08_it_services_engagement.v1            score=  0 expected=55-74
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [38/50] ✗ A08_it_services_engagement.v2            score=  0 expected=55-74
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [39/50] ✗ A08_it_services_engagement.v3            score=  0 expected=55-74
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [40/50] ✗ A08_it_services_engagement.v4            score=  0 expected=55-74
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [41/50] ✗ A09_startup_lean_one_pager.v0            score=  0 expected=50-70
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [42/50] ✗ A09_startup_lean_one_pager.v1            score=  0 expected=50-70
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [43/50] ✗ A09_startup_lean_one_pager.v2            score=  0 expected=50-70
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [44/50] ✗ A09_startup_lean_one_pager.v3            score=  0 expected=50-70
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [45/50] ✗ A09_startup_lean_one_pager.v4            score=  0 expected=50-70
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [46/50] ✗ A10_feature_list_disguised.v0            score=  0 expected=20-40
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [47/50] ✗ A10_feature_list_disguised.v1            score=  0 expected=20-40
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [48/50] ✗ A10_feature_list_disguised.v2            score=  0 expected=20-40
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [49/50] ✗ A10_feature_list_disguised.v3            score=  0 expected=20-40
+LLM call stage=primary failed: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01jyb0n4pwe0fsb3kst0hkqjn7` service tier `on_demand` on tokens per day (TPD): Limit
+  [50/50] ✗ A10_feature_list_disguised.v4            score=  0 expected=20-40
+
+============================================================
+EVAL SUMMARY
+============================================================
+Total: 50  |  band_ok: 5  (10%)
+Duration: 32.0s
+
+By band:
+  incomplete       5/5   (100%)  mean_score=0.2
+  poor             0/10  (0%)  mean_score=0
+  weak             0/5   (0%)  mean_score=0
+  adequate         0/15  (0%)  mean_score=0
+  strong           0/10  (0%)  mean_score=0
+  exceptional      0/5   (0%)  mean_score=0
+
+Dimension calibration:
+  must_flag correct: 5  missed: 0
+  must_pass correct: 0  missed: 0
+  profile detection misses: 15
+
+💾 Wrote: eval/results.json

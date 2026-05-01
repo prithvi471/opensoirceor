@@ -1,0 +1,21 @@
+# ── Retrieval ──
+chromadb>=0.4.22,<0.6
+rank-bm25>=0.2.2,<0.3
+sentence-transformers>=2.7.0,<4.0
+numpy>=1.26,<3
+
+# ── LLM providers ──
+openai>=1.40.0,<2.0
+anthropic>=0.39.0,<1.0
+
+# ── Config / .env loading ──
+python-dotenv>=1.0.0,<2.0
+
+# ── Test / eval ──
+pytest>=7.0,<9.0
+
+# ── Hosted demo (only needed if you deploy app.py — Gradio for HF Spaces) ──
+gradio>=4.0,<5.0
+# Gradio 4.x imports HfFolder which was removed in huggingface_hub 1.0+.
+# Pin to <0.30 until the gradio→hf-hub bridge is updated upstream.
+huggingface_hub>=0.25,<0.30

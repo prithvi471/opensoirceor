@@ -1,0 +1,117 @@
+name: 📝 Fixture submission
+description: Submit a real PRD that Aegis scored wrong, to grow the public eval set
+title: "[fixture] <one-line description>"
+labels: ["fixture", "eval"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping grow the eval set — this is the most valuable contribution to Aegis.
+
+        **Before submitting:** sanitize the PRD. Remove customer names, real numbers, MNPI, PII.
+        See [SECURITY.md](../SECURITY.md). The eval set is public; treat it like a public document.
+
+  - type: textarea
+    id: prd_text
+    attributes:
+      label: PRD text (sanitized)
+      description: Paste the full PRD. Markdown is fine. We need the literal text the analyzer would see.
+      placeholder: |
+        # Notification Preferences PRD
+
+        ## Problem
+        ...
+      render: markdown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: expected_band
+    attributes:
+      label: Expected score band (your judgment)
+      description: |
+        Where should this PRD score on the 100-point rubric?
+        See [eval/anchors.py](../eval/anchors.py) for examples in each band.
+      options:
+        - "Incomplete (0-24) — missing core sections, demo-stub quality"
+        - "Poor (25-39) — has sections but vague throughout, TBDs everywhere"
+        - "Weak (40-54) — basic structure, no rigor"
+        - "Adequate (55-69) — most sections present, some rigor"
+        - "Strong (70-84) — well-structured, evidence-backed"
+        - "Exceptional (85-100) — full rigor, executive-review-ready"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reasoning
+    attributes:
+      label: Why this band? (your reasoning)
+      description: |
+        2-3 sentences. Especially: which dimensions are strong, which are weak.
+        This becomes the `must_pass_dimensions` / `must_flag_dimensions` for the fixture.
+      placeholder: |
+        - Problem is specific, evidence-cited (strong)
+        - Metrics have numbers but no counter-metric (weak)
+        - No alternatives considered (weak)
+    validations:
+      required: true
+
+  - type: input
+    id: actual_score_cloud
+    attributes:
+      label: Score Aegis gave (Cloud LLM mode)
+      description: "Run: `python -m eval.runner --mode llm --max 1` after pasting your PRD as the only fixture. Or skip if not applicable."
+      placeholder: "e.g. 78"
+    validations:
+      required: false
+
+  - type: input
+    id: actual_score_local
+    attributes:
+      label: Score Aegis gave (Local Llama mode)
+      description: "Optional. From `--mode llm` with `AEGIS_LOCAL_BASE_URL` set."
+      placeholder: "e.g. 82"
+    validations:
+      required: false
+
+  - type: input
+    id: actual_score_rules
+    attributes:
+      label: Score Aegis gave (Rules-only mode)
+      description: "Run: `python -m eval.runner --mode rules_only`."
+      placeholder: "e.g. 64"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: customer_profile
+    attributes:
+      label: Customer profile (if applicable)
+      options:
+        - "(none — generic)"
+        - startup
+        - it_services
+        - financial_services
+        - big_tech
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else we should know?
+      description: Edge cases, things you'd like to see Aegis catch better, related fixtures.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I've sanitized the PRD — no real customer data, MNPI, PII, or proprietary info
+          required: true
+        - label: I'm submitting this under the project's Apache 2.0 license; the maintainers can include it in the public eval set
+          required: true
+        - label: I've checked existing fixtures in `eval/anchors.py` to make sure this isn't a duplicate
+          required: true

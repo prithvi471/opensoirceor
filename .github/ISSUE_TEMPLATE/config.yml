@@ -1,0 +1,13 @@
+# Repo home: https://github.com/prithvi471/opensoirceor
+# (If the repo gets renamed, replace `prithvi471/opensoirceor` everywhere in this file.)
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Question or discussion
+    url: https://github.com/prithvi471/opensoirceor/discussions
+    about: For general questions, please open a Discussion. Issues are for actionable items only.
+  - name: 🔒 Security issue
+    url: https://github.com/prithvi471/opensoirceor/security/advisories/new
+    about: Report a security vulnerability privately. Do NOT file public issues with example payloads.
+  - name: 📚 Documentation
+    url: https://github.com/prithvi471/opensoirceor#readme
+    about: Read the README, BUDGET.md, SECURITY.md, and CONTRIBUTING.md before filing an issue.

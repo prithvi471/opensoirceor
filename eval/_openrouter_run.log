@@ -1,0 +1,89 @@
+📋 Eval set: 50 fixtures
+⚙️  Mode: LLM analysis (openrouter/minimax/minimax-m2.5:free)
+
+🔍 Scoring 50 fixtures...
+  [ 1/50] ✓ A01_incomplete_stub.v0                   score=  9 expected=0-24
+  [ 2/50] ✓ A01_incomplete_stub.v1                   score=  6 expected=0-24
+  [ 3/50] ✓ A01_incomplete_stub.v2                   score=  9 expected=0-24
+  [ 4/50] ✓ A01_incomplete_stub.v3                   score= 11 expected=0-24
+  [ 5/50] ✓ A01_incomplete_stub.v4                   score=  9 expected=0-24
+  [ 6/50] ✓ A02_poor_vague_throughout.v0             score= 22 expected=25-39
+  [ 7/50] ✗ A02_poor_vague_throughout.v1             score= 18 expected=25-39
+  [ 8/50] ✓ A02_poor_vague_throughout.v2             score= 22 expected=25-39
+  [ 9/50] ✓ A02_poor_vague_throughout.v3             score= 25 expected=25-39
+  [10/50] ✓ A02_poor_vague_throughout.v4             score= 21 expected=25-39
+  [11/50] ✓ A03_weak_basic_structure.v0              score= 43 expected=40-54
+  [12/50] ✓ A03_weak_basic_structure.v1              score= 47 expected=40-54
+  [13/50] ✓ A03_weak_basic_structure.v2              score= 41 expected=40-54
+LLM call stage=primary failed: Expecting value: line 6273 column 1 (char 34496)
+LLM call failed (no recovery)
+NoneType: None
+❌ Analysis failed
+Traceback (most recent call last):
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\module3_analyzer\prd_analyzer.py", line 456, in analyze
+    raw = self.llm.generate(
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\Desktop\startup\startup engine\pm-ai-engine\engine\llm_client.py", line 332, in generate
+    raise RuntimeError(error_msg)
+RuntimeError: primary=Expecting value: line 6273 column 1 (char 34496)
+  [14/50] ✗ A03_weak_basic_structure.v3              score=  0 expected=40-54
+  [15/50] ✓ A03_weak_basic_structure.v4              score= 44 expected=40-54
+  [16/50] ✓ A04_adequate_most_sections.v0            score= 65 expected=55-69
+  [17/50] ✓ A04_adequate_most_sections.v1            score= 68 expected=55-69
+  [18/50] ✓ A04_adequate_most_sections.v2            score= 71 expected=55-69
+  [19/50] ✓ A04_adequate_most_sections.v3            score= 66 expected=55-69
+  [20/50] ✓ A04_adequate_most_sections.v4            score= 71 expected=55-69
+  [21/50] ✓ A05_strong_evidence_backed.v0            score= 86 expected=70-84
+  [22/50] ✓ A05_strong_evidence_backed.v1            score= 88 expected=70-84
+  [23/50] ✓ A05_strong_evidence_backed.v2            score= 83 expected=70-84
+❌ Could not extract JSON from LLM response — falling back to scan
+  [24/50] ✗ A05_strong_evidence_backed.v3            score=  0 expected=70-84
+  [25/50] ✓ A05_strong_evidence_backed.v4            score= 84 expected=70-84
+  [26/50] ✓ A06_exceptional_executive_ready.v0       score= 91 expected=85-100
+  [27/50] ✓ A06_exceptional_executive_ready.v1       score= 93 expected=85-100
+❌ Could not extract JSON from LLM response — falling back to scan
+  [28/50] ✗ A06_exceptional_executive_ready.v2       score=  0 expected=85-100
+  [29/50] ✓ A06_exceptional_executive_ready.v3       score= 97 expected=85-100
+  [30/50] ✓ A06_exceptional_executive_ready.v4       score= 91 expected=85-100
+  [31/50] ✓ A07_finserv_mnpi_aware.v0                score= 80 expected=70-84
+  [32/50] ✓ A07_finserv_mnpi_aware.v1                score= 81 expected=70-84
+  [33/50] ✓ A07_finserv_mnpi_aware.v2                score= 80 expected=70-84
+  [34/50] ✓ A07_finserv_mnpi_aware.v3                score= 80 expected=70-84
+  [35/50] ✓ A07_finserv_mnpi_aware.v4                score= 78 expected=70-84
+  [36/50] ✗ A08_it_services_engagement.v0            score= 49 expected=55-74
+❌ Could not extract JSON from LLM response — falling back to scan
+  [37/50] ✗ A08_it_services_engagement.v1            score=  0 expected=55-74
+  [38/50] ✓ A08_it_services_engagement.v2            score= 54 expected=55-74
+  [39/50] ✓ A08_it_services_engagement.v3            score= 59 expected=55-74
+  [40/50] ✓ A08_it_services_engagement.v4            score= 56 expected=55-74
+  [41/50] ✓ A09_startup_lean_one_pager.v0            score= 66 expected=50-70
+  [42/50] ✓ A09_startup_lean_one_pager.v1            score= 61 expected=50-70
+  [43/50] ✓ A09_startup_lean_one_pager.v2            score= 62 expected=50-70
+  [44/50] ✓ A09_startup_lean_one_pager.v3            score= 58 expected=50-70
+  [45/50] ✓ A09_startup_lean_one_pager.v4            score= 62 expected=50-70
+  [46/50] ✗ A10_feature_list_disguised.v0            score= 11 expected=20-40
+  [47/50] ✗ A10_feature_list_disguised.v1            score= 13 expected=20-40
+  [48/50] ✗ A10_feature_list_disguised.v2            score= 13 expected=20-40
+  [49/50] ✗ A10_feature_list_disguised.v3            score= 11 expected=20-40
+  [50/50] ✗ A10_feature_list_disguised.v4            score= 14 expected=20-40
+
+============================================================
+EVAL SUMMARY
+============================================================
+Total: 50  |  band_ok: 39  (78%)
+Duration: 8000.0s
+
+By band:
+  incomplete       5/5   (100%)  mean_score=8.8
+  poor             4/10  (40%)  mean_score=17
+  weak             4/5   (80%)  mean_score=35
+  adequate        13/15  (87%)  mean_score=57.9
+  strong           9/10  (90%)  mean_score=74
+  exceptional      4/5   (80%)  mean_score=74.4
+
+Dimension calibration:
+  must_flag correct: 71  missed: 6
+  must_pass correct: 59  missed: 1
+  profile detection misses: 1
+
+💾 Wrote: eval/results_openrouter.json

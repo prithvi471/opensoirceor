@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════════════
+# Aegis PM — .gitignore
+# ═══════════════════════════════════════════════════════════════
+
+# ─── SECRETS — never commit ────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ─── PRIVATE — launch playbook with personal email templates ───
+LAUNCH.md
+
+# ─── Audit log (contains hashes but local artifact) ─────────────
+aegis_audit.jsonl
+aegis_audit.jsonl.*
+
+# ─── ChromaDB persistent index (rebuilt from corpus) ────────────
+chroma_db/
+**/chroma_db/
+
+# ─── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# ─── Virtual environments ───────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ─── Test / eval artifacts ──────────────────────────────────────
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+eval/results.json
+eval/results.*.json
+
+# ─── IDE / editor ───────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ─── OS ─────────────────────────────────────────────────────────
+Thumbs.db
+desktop.ini

@@ -1,0 +1,3110 @@
+# Product Requirements Document (PRD) Templates & Practice Reference
+
+A senior product manager's reference for writing PRDs that actually get read, build alignment, and lead to shipped products. Designed for ingestion into the Aegis PM RAG system, this document goes beyond "here's a template" — it covers the practice of writing PRDs across customer contexts and provides the senior-PM perspective on when each template applies, what makes it work, and what makes it fail.
+
+This file is structured for selective retrieval by the Aegis agent. Each template is a self-contained chunk; each section is independently useful. The four customer profiles addressed throughout: Indian IT services organizations (Infosys, TCS, Wipro), small product startups, financial services / asset management firms (BlackRock, State Street), and Big Tech / hyperscale engineering organizations (Google, Meta, Microsoft).
+
+---
+
+# Part 1: PRD Foundations
+
+## What a PRD Is (And Isn't)
+
+A PRD is **alignment infrastructure**. It exists to converge a team — engineering, design, QA, marketing, support, leadership — on the same understanding of what's being built and why.
+
+A PRD is NOT:
+- A specification document (that's a tech spec)
+- A list of features for engineering to implement
+- A formal contract with any stakeholder
+- A complete plan that won't change
+- A single-PM artifact written in isolation
+- A document of record produced because process demands one
+
+The senior PM's view: **a PRD is a hypothesis about what will create value, structured for review and refinement by everyone who needs to act on it.**
+
+A PRD that doesn't change between v1 and v3 is suspicious — either it's perfect (rare) or nobody actually engaged with it. Real PRDs evolve as smart reviewers find holes, customers reveal new context, and engineering surfaces feasibility issues. The version history is the artifact of thinking; the final version is just where you stopped.
+
+---
+
+## When PRDs Matter
+
+PRDs are most valuable when:
+- Multiple teams need to coordinate
+- The work touches a non-obvious customer or business need
+- Stakeholders have different priorities that need reconciliation
+- The work spans more than 2-3 weeks of development
+- Decisions need to be auditable later (regulated environments, enterprise contracts)
+- New people will need to understand the rationale months later
+
+PRDs are less valuable when:
+- The team is 5 people who talk every day
+- The work is iterative on something already shipped
+- The customer is the team itself (internal tools)
+- The work is a fix or maintenance task
+- The decision has already been made by leadership and is non-negotiable
+
+The senior PM rule: **don't write a PRD because process says you should. Write one when communication overhead exceeds writing overhead.** If a 30-minute conversation will get the team aligned, have the conversation. If three teams need to coordinate over six weeks, write the document.
+
+The deeper rule: most teams write too many PRDs and read too few of them. The discipline of NOT writing a PRD when one isn't needed is harder than writing one when one is.
+
+---
+
+## How to Choose Which Template
+
+This file contains 11 templates. Choose based on situation, not preference:
+
+| Situation | Template |
+|---|---|
+| Major new product or feature, multi-team coordination | Standard PRD |
+| Startup or fast-moving team, rapid iteration | Lean PRD / One-Pager |
+| Strategic launch or new product line, executive alignment | Amazon PRFAQ |
+| Small feature, well-understood scope | Mini-PRD |
+| Big Tech / engineering-driven team | Google-Style Design Doc |
+| Implementation-focused, complex technical work | Tech Spec |
+| AI/ML feature or model deployment | AI/ML Feature PRD |
+| Internal platform or public API | API/Platform PRD |
+| Migration, refactor, or replatforming | Migration/Refactor PRD |
+| Financial services regulated feature | Financial Services PRD |
+| Services delivery to enterprise client | Enterprise B2B PRD |
+
+Templates can be combined. A complex AI feature shipping into financial services may borrow from the Standard PRD, the AI/ML PRD, and the Financial Services PRD. Use the template that fits, mix sections from others where they earn their place, drop sections that don't.
+
+---
+
+## The PM's Stance When Writing
+
+A great PRD comes from a particular stance:
+
+- **Customer-first, then solution.** The problem is the protagonist; the solution is the resolution.
+- **Honest about uncertainty.** Where you don't know, say so. Mark assumptions explicitly.
+- **Concise over comprehensive.** A 4-page PRD that gets read beats a 40-page PRD that doesn't.
+- **Iterative, not final.** Version 1 surfaces disagreements; version 3 resolves them.
+- **Owned, not committee'd.** One PM author; many reviewers. Documents written by committee are documents written by nobody.
+- **Direct over diplomatic.** A PRD that says "this might not work because X" is more useful than one that hedges every claim.
+
+The PRD is your thinking made visible. If your thinking is unclear, the PRD will be too — and the team will execute confused.
+
+---
+
+## PRDs Across Customer Contexts
+
+The four customer profiles this corpus serves write PRDs differently:
+
+**Indian IT services context:** PRDs are often closer to Statements of Work — formally structured, contractually-relevant, with explicit acceptance criteria because client signoff has financial consequences. The engagement manager often co-authors with the technical lead. Detail level: high. Iteration: slower (formal change control). Best templates: Standard PRD, Enterprise B2B PRD.
+
+**Startup context:** PRDs are lightweight, often a single page or a Slack thread evolved into a doc. Rapid iteration; PRDs are seen as thinking tools rather than artifacts. Detail level: low. Iteration: continuous. Best templates: Lean PRD, Mini-PRD, occasionally PRFAQ for major bets.
+
+**Financial services context:** PRDs include explicit regulatory considerations, audit trail design, MNPI handling, and compliance review checkpoints. Often require sign-off from compliance, risk, security, and legal in addition to product/engineering. Detail level: high. Iteration: structured (formal review cycles). Best templates: Financial Services PRD, Standard PRD with regulatory addenda.
+
+**Big Tech context:** PRDs blend with design docs; emphasis on alternatives considered, trade-offs, and privacy/security/reliability. Often shorter on "what" (engineers will figure it out) and longer on "why" and "how decisions were made." Detail level: medium. Iteration: rapid via inline comments. Best templates: Google-Style Design Doc, Standard PRD, Tech Spec for engineering-led work.
+
+The agent serving these different customers should default to the template appropriate for the customer's context — and should ask if not clear from the conversation.
+
+---
+
+# Part 2: Components of a Great PRD
+
+The components below appear in some form in nearly every template. Master these, and you can adapt to any structure.
+
+## Problem Statement
+
+The single most important section. If this is wrong, everything downstream is wrong.
+
+**Structure:**
+- Who has the problem (specific customer or user, not "users")
+- What the problem is (their experience, not your interpretation)
+- Why it matters (impact on them; impact on the business)
+- Why now (what changed; why this is worth solving today)
+
+**Bad problem statements:**
+- "Users want better search" (which users? what's wrong with current search?)
+- "We need to compete with X" (that's a strategic goal, not a customer problem)
+- "Our analytics dashboard is slow" (slow according to whom? what action is blocked?)
+
+**Good problem statement:**
+> "Portfolio managers at our Tier 1 institutional clients spend an average of 22 minutes per day reconciling positions across our system and their downstream risk system. They report this as their #2 most frustrating daily task in our last NPS survey. Reconciliation errors caused 3 trading delays last quarter affecting ~$240M in client AUM. Solving this would directly address client retention concerns and reduce our support tickets in this category by an estimated 40%."
+
+The senior PM test: **can a stranger read your problem statement and immediately understand who's hurting and why?** If they can't, the rest of the PRD won't save you.
+
+A subtler test: does the problem statement survive without naming your solution? Many PRDs sneak the solution into the problem ("Users need a one-click rebalancing tool"). That's not a problem; that's a solution. The real problem is what the user is trying to accomplish, not the tool you've decided to build.
+
+---
+
+## Goals and Non-Goals
+
+Explicit scope boundaries. The non-goals are often more important than the goals.
+
+**Goals:**
+- 3-5 specific, measurable outcomes
+- What success actually looks like
+- In observable terms (not "improve experience")
+
+**Non-Goals:**
+- What this work explicitly does NOT address
+- Things that seem related but aren't part of this work
+- The boundary that prevents scope creep
+
+**Example:**
+
+> **Goals:**
+> - Reduce average position reconciliation time from 22 minutes to under 5 minutes
+> - Eliminate the top 3 categories of reconciliation errors (currently ~70% of errors)
+> - Maintain or improve audit trail completeness
+>
+> **Non-Goals:**
+> - Replacing the downstream risk system (we integrate, don't replace)
+> - Real-time reconciliation during market hours (post-trade focus only)
+> - Automating manual approval steps (human-in-loop preserved)
+> - Supporting fixed-income reconciliation (equities only in v1)
+
+**Why non-goals matter:** every PRD without explicit non-goals will face scope expansion in review. Stakeholders will ask "what about X?" — and unless you've already answered "X is out of scope and here's why," you'll be relitigating it for weeks.
+
+The senior PM move: list at least 3 non-goals. If you can't think of any, you haven't thought through scope yet.
+
+---
+
+## Target Users / Personas
+
+Who specifically are you building for. Not "users" — actual people doing actual jobs.
+
+**Includes:**
+- Primary persona — who are we building for first?
+- Secondary persona — who else benefits?
+- Anti-personas — who is this NOT for? (often skipped; valuable)
+
+**Each persona:**
+- Role, context, daily reality
+- The job they're trying to do
+- Their current alternatives (including doing nothing)
+- What "success" looks like from their perspective
+
+**Anti-pattern:** persona descriptions that read like demographic profiles. "Sarah, 32, Marketing Manager, lives in San Francisco" tells you nothing about what Sarah is trying to accomplish. Better: "Marketing managers at mid-market B2B SaaS companies who own demand-gen but don't have a dedicated marketing ops person — they need to run campaigns without hiring an analyst."
+
+---
+
+## User Research / Customer Voice
+
+What you actually heard from customers. Not summarized; specific.
+
+**Includes:**
+- Direct quotes from customer interviews (with attribution where possible)
+- Observed behavior (not just stated preferences — people lie about preferences)
+- Quantitative signal (survey data, usage analytics, support ticket trends)
+- The story of how you came to understand this problem
+
+**Anti-pattern:** "We talked to 12 customers and they all want this." That's not research; that's confirmation bias rendered as a sentence. Show your work — what they actually said, including the parts that complicated your thinking.
+
+The senior PM test: **does the user research section include something that contradicts the proposed solution?** If not, you either weren't listening or you're hiding it. Real customer research always surfaces complications.
+
+---
+
+## Solution / Requirements
+
+What you're going to build, at the right level of specificity for the audience.
+
+**For executives:** the solution at the conceptual level — "a feature that lets users do X."
+**For engineering:** specific behaviors, edge cases, and acceptance criteria.
+**For design:** the user flow and interaction model.
+**For QA:** the testable conditions for "done."
+
+**The requirements hierarchy:**
+- **Capabilities** (high-level: "user can manage their portfolio")
+- **Features** (mid-level: "user can rebalance portfolio with one click")
+- **Stories** (atomic: "given a portfolio with target allocations, when user clicks rebalance, then trades are calculated and presented for approval")
+
+A great PRD covers the right level for its audience. A standard PRD includes capabilities and features; engineering breaks features into stories during refinement (covered extensively in agile_scrum.txt).
+
+**Anti-pattern:** writing engineering specifications inside the PRD. The PRD says what; the tech spec says how. If your PRD includes database schema, you're doing too much.
+
+---
+
+## Success Metrics
+
+How you'll know if it worked.
+
+**Two types:**
+- **Leading indicators** — things you can measure quickly that suggest success (usage, engagement, time-to-value)
+- **Lagging indicators** — the actual outcomes you care about (retention, revenue, NPS)
+
+**Each metric specifies:**
+- What you're measuring
+- Current baseline
+- Target
+- Time horizon
+- How it's measured (the data source)
+
+**Example:**
+
+> **Leading indicators (90 days post-launch):**
+> - Adoption: 60% of Tier 1 portfolio managers using the feature at least weekly (baseline: 0%; data source: product analytics)
+> - Time-to-value: average user completes first reconciliation in under 3 minutes (baseline: N/A; measured via funnel analytics)
+>
+> **Lagging indicators (6 months post-launch):**
+> - Average reconciliation time: under 5 minutes (baseline: 22 minutes; measured via instrumentation in workflow)
+> - Reconciliation errors: reduce by 70% in covered categories (baseline: 14 errors/quarter; measured via incident database)
+> - Tier 1 client NPS for operations: increase from 32 to 42 (measured via quarterly NPS survey)
+
+**Anti-pattern:** "Increase user satisfaction." Not measurable. "Improve customer experience." Not measurable. "Make users happier." Not measurable.
+
+The senior PM rule: **if you can't write what success looks like in numbers, you don't know what you're building yet.** Go back to the problem statement.
+
+---
+
+## Risks and Dependencies
+
+What could go wrong; what you're depending on.
+
+**Risks:**
+- Technical risks (can we actually build this?)
+- Adoption risks (will users actually use it?)
+- Competitive risks (will market shift before we ship?)
+- Regulatory risks (will compliance approve?)
+- Resource risks (do we have the right team?)
+
+For each: probability × impact. The high-probability, high-impact items become explicit watch items with mitigation plans.
+
+**Dependencies:**
+- Other teams whose work this requires (with timing)
+- External vendors or data sources
+- Decisions still needed from leadership
+- Approvals required (legal, security, compliance, privacy)
+
+The senior PM discipline: **document dependencies in writing the moment they're identified.** Verbal dependencies — "the platform team said they'd have it ready" — produce missed timelines and broken trust.
+
+---
+
+## Open Questions
+
+What you haven't decided yet.
+
+A PRD with no open questions is suspicious — either the PM is hiding uncertainty, or the work is too small to need a PRD. Honest open questions accelerate review because reviewers know where to focus.
+
+**Format:**
+- The question
+- Why it matters
+- Who needs to weigh in
+- When it needs to be resolved by
+
+**Example:**
+> **Open Question:** Should the auto-reconciliation engine handle pre-trade or only post-trade scenarios?
+> **Why it matters:** Pre-trade requires real-time integration with the OMS; significantly larger engineering effort and operational risk.
+> **Needs input from:** Trading desk lead (Sarah K.), risk team (Vikram), platform team architect (Chen)
+> **Resolution needed by:** End of design review, 2 weeks from now
+
+---
+
+# Part 3: PRD Templates
+
+The remainder of this document contains 11 templates. Each includes: when to use, structure with section guidance, example content, and template-specific anti-patterns.
+
+---
+
+## Template 1: Standard PRD (Comprehensive)
+
+**When to use:**
+- Major new feature or product line
+- Multi-team coordination required (eng, design, QA, marketing, support)
+- Stakeholder review needed across multiple levels
+- Work expected to take 6+ weeks
+- **Customer profiles:** Indian IT services (client engagements), Enterprise product teams, regulated environments
+
+**Length:** 5-15 pages typically. Don't fight to keep it short artificially; let the work determine the length. But don't pad — every section should earn its place.
+
+**Structure:**
+
+### 1. Document Control
+- Author, contributors, reviewers (with roles)
+- Status (Draft / In Review / Approved / Implementing / Shipped)
+- Version history with dates and what changed
+- Last updated
+- Distribution list / linked Slack channel
+
+### 2. Executive Summary (1-2 paragraphs)
+The TL;DR for executives who won't read further. What problem, what solution, what outcome. **Written last, not first** — it should distill the rest.
+
+### 3. Background and Context
+Why this work, why now. What's been tried before (and why it didn't work or doesn't apply now). Strategic context. Customer signal that prompted this. Market context.
+
+### 4. Problem Statement
+(See Part 2 for component guidance.)
+
+### 5. Goals and Non-Goals
+(See Part 2.)
+
+### 6. Target Users / Personas
+- Primary persona(s) — who are we building for first?
+- Secondary persona(s) — who else benefits?
+- Anti-personas — who is this NOT for?
+- Reference user research that informed personas
+
+### 7. User Stories / Use Cases
+The key user journeys this enables. Format options:
+- "As a [user], I want [goal], so that [outcome]" — classic
+- "When [situation], [user] needs to [job], so they can [outcome]" — Job-to-be-Done
+- Scenario walkthroughs for complex flows
+
+### 8. Functional Requirements
+What the product must do. Organized by capability or user journey. Each requirement:
+- Description
+- Priority (Must / Should / Could / Won't — MoSCoW)
+- Acceptance criteria
+- Dependencies
+
+### 9. Non-Functional Requirements
+Performance, scalability, security, reliability, accessibility, internationalization.
+
+Examples:
+- Performance: response time < 200ms p95
+- Reliability: 99.9% availability
+- Security: SOC 2 Type II compliant; encryption at rest and in transit; MFA required
+- Accessibility: WCAG 2.1 AA
+- Internationalization: support for English, Hindi, Spanish at launch; framework for adding more
+
+### 10. UX / Design Considerations
+- Link to design files (Figma, Sketch)
+- Key flows and screens
+- Design principles applied
+- Accessibility considerations
+
+### 11. Technical Considerations
+- High-level architecture (link to detailed tech spec)
+- Integration points
+- Data requirements
+- Performance considerations
+- Security considerations
+
+### 12. Go-to-Market / Launch Plan
+- Launch tier (alpha / beta / GA)
+- Customer segments for initial launch
+- Marketing and communications
+- Sales enablement (if relevant)
+- Support readiness and training
+- Customer success engagement
+
+### 13. Success Metrics
+(See Part 2.)
+
+### 14. Risks and Dependencies
+(See Part 2.)
+
+### 15. Open Questions
+(See Part 2.)
+
+### 16. Appendix
+- Detailed user research findings
+- Competitive analysis
+- Linked technical specs
+- Linked design files
+- Stakeholder interview notes
+- Decision log
+
+**Anti-patterns specific to Standard PRDs:**
+- Treating it as one-time writing rather than a living document
+- Padding to look comprehensive (every section filled even when not relevant)
+- Writing the executive summary first (it should distill the rest)
+- Skipping non-goals (guarantees scope creep)
+- No linked artifacts — PRD as island
+- Section 9 (Non-Functional Requirements) blank or generic ("must be performant")
+- Functional Requirements as engineering tasks rather than capabilities
+
+**The senior PM test:** read the PRD aloud. If any section makes you cringe or feel embarrassed, fix it before review. Reviewers will catch what you didn't address; spare yourself the iteration.
+
+---
+
+## Template 2: Lean PRD / One-Pager
+
+**When to use:**
+- Startup or small team, fast-moving context
+- Internal team well-aligned on context already
+- Single-team scope (no cross-team coordination)
+- Rapid iteration expected
+- **Customer profiles:** Small startups, Big Tech smaller teams, internal tools
+
+**Length:** 1-2 pages, fits on a single screen ideally.
+
+**Structure:**
+
+### Problem
+2-4 sentences. Who, what, why now.
+
+### Customer
+Who specifically. Not "users" — be precise.
+
+### Solution Sketch
+2-4 sentences on what we're building. Conceptual, not detailed.
+
+### Why Now / Why Us
+Why this is the right moment. Why this team can deliver.
+
+### Success Looks Like
+2-3 specific metrics with current baseline and target.
+
+### Open Questions
+3-5 things we haven't decided yet.
+
+### Out of Scope
+3-5 things this is explicitly NOT.
+
+**Example (full):**
+
+> **Problem:** Our customer support team manually triages 500 tickets per week into routing categories. Average triage time is 4 minutes per ticket. Errors require re-triage and delay customer response. CSAT correlates with response time, and our largest customers have noticed.
+>
+> **Customer:** Tier 1 support agents (12 people) at our customer support team. Indirectly: every customer waiting for a response.
+>
+> **Solution:** Auto-classify incoming tickets using our existing customer data + ticket text. Agent confirms or overrides classification. Save mis-classifications as training data. Confidence threshold gates auto-routing vs human review.
+>
+> **Why now:** We have enough labeled historical data (18 months of human-classified tickets) to train a useful model. New ticket volume from upcoming launch will exceed manual capacity by 30%. Continuing manual triage means hiring 2 more agents at ~$120K loaded.
+>
+> **Why us:** We have ML infrastructure already, the customer success team is engaged, and the ROI math is clean (saves ~$200K annually vs $40K to build).
+>
+> **Success:**
+> - Reduce average triage time from 4 minutes to 30 seconds (95% reduction) within 90 days of launch
+> - Maintain or improve classification accuracy (currently 87% manual)
+> - Free 30 hours/week of agent time for direct customer work
+>
+> **Open questions:**
+> - Confidence threshold for auto-routing without human confirmation? (Need agreement with support leadership)
+> - How do we handle new ticket types not in training data?
+> - Where does the model live — internal infrastructure or vendor API? (Cost vs control trade-off)
+>
+> **Out of scope:**
+> - Auto-responding to customers (human stays in loop)
+> - Routing to specific agents (only category routing)
+> - Sentiment analysis beyond classification
+> - Multilingual support (English only in v1)
+> - Replacing the human classifier role
+
+**Anti-patterns specific to Lean PRDs:**
+- Padding into a Standard PRD by accident
+- Skipping problem definition because team "already knows"
+- No success metrics ("we'll see how it goes")
+- Open questions section missing or empty
+- Out of scope missing (most common; guarantees scope creep)
+
+**The lean PRD discipline:** if you can't write the lean PRD, you don't understand the problem yet. Don't escalate to a fancier template; go back to the customer.
+
+---
+
+## Template 3: Amazon PRFAQ (Working Backwards)
+
+**When to use:**
+- Strategic launches or new product lines
+- Want to force customer-first thinking
+- Need executive alignment before significant investment
+- Want to articulate the "why" before any implementation
+- **Customer profiles:** All — particularly for major new products at any scale
+
+**The philosophy:** Write the press release that you'd want to publish at launch. If you can't write a compelling one, the product probably isn't worth building. Working backwards forces you to start with customer outcome, not engineering capability.
+
+This is Amazon's actual practice. No significant new product gets approved without a PRFAQ. They iterate through 10-30 versions of a PRFAQ before any code is written. Most ideas die at the PRFAQ stage — that's a feature, not a bug.
+
+**Structure:**
+
+### Press Release
+
+**Headline:** What you're announcing, written like a real news headline.
+- Good: "Acme Launches AI-Powered Financial Assistant for Independent Advisors"
+- Bad: "Acme Releases New AI Feature"
+
+**Subheadline:** The benefit, in plain language.
+- "Tool helps advisors save 5 hours per week on portfolio analysis and client communication"
+
+**Date and dateline:** Future date when product launches; major city.
+
+**Summary paragraph:** 2-3 sentences capturing what was launched and why it matters.
+
+**Problem paragraph:** What customer problem this solves, written from the customer's perspective.
+
+**Solution paragraph:** How the new product solves the problem.
+
+**Customer quote:** Hypothetical quote from a real customer persona, in their voice. Don't make this corporate-speak — actual language a real person would use. If your customer quote sounds like a press release written by your marketing team, rewrite it.
+
+**Solution detail paragraph:** More specifics on how the product works.
+
+**Executive quote:** From your CEO or product leader. Why this matters strategically.
+
+**Getting started:** How customers actually start using the product.
+
+**Closing quote or call to action.**
+
+### External FAQ (Customer-Facing Questions)
+
+10-15 questions a customer would ask, answered in 2-3 sentences each, customer-facing tone:
+- What does it cost?
+- How is this different from [competitor]?
+- What integrations does it support?
+- Is my data safe?
+- What's the learning curve?
+- How is success measured?
+- What if it doesn't work for my use case?
+- How do I get help?
+- What's the roadmap?
+
+### Internal FAQ (Team-Facing Questions)
+
+10-20 questions an internal stakeholder would ask, answered thoroughly. These are the hard questions that need real answers:
+- Why are we doing this now vs other priorities?
+- What's the build vs buy analysis?
+- What's the technical risk?
+- What's the financial model? (Cost to build, revenue model, breakeven)
+- What partnerships are required?
+- What's our differentiation vs competitors?
+- What's the regulatory approach?
+- How do we handle [specific edge case]?
+- What's the failure scenario?
+- How do we sunset if it doesn't work?
+
+**Why PRFAQ works:**
+
+The press release forces a specific answer to "why does this matter?" that a normal PRD lets you avoid. The customer quote forces you to articulate value in customer language. The internal FAQ forces you to answer the hard questions reviewers will ask.
+
+A senior PM test: write the PRFAQ. Show it to a customer-equivalent. If they don't get excited, the product probably won't either.
+
+**Anti-patterns specific to PRFAQ:**
+- Writing the press release in marketing-speak instead of plain language
+- Customer quote sounds like marketing copy, not a real customer
+- Skipping the internal FAQ (where the hard questions live)
+- One-pass write rather than iterative refinement (PRFAQs should be revised many times)
+- Treating PRFAQ as an artifact to produce rather than a thinking tool to use
+- Press release that requires explanation — if it doesn't stand alone, it's not done
+
+**For Aegis context:** PRFAQ is heavily used at Big Tech companies (especially Amazon, but also Microsoft and increasingly Meta). For Indian IT services, less common; introduce it carefully — it can feel "American" if not adapted. For startups, often overkill for individual features but useful for new product lines or major pivots. For financial services, useful for major new platform launches that require executive alignment.
+
+---
+
+## Template 4: Mini-PRD
+
+**When to use:**
+- Small feature within an existing product
+- Well-understood scope (less than 2-3 sprints)
+- Single team execution
+- No significant cross-functional coordination needed
+- **Customer profiles:** All, but especially startups and Big Tech for routine work
+
+**Length:** 1 page or less. If it's longer, it's not a Mini-PRD.
+
+**Structure:**
+
+### Context
+1-2 sentences. What's happening; why this is on the radar.
+
+### What We're Building
+1-3 sentences. The change being proposed.
+
+### Why
+1-2 sentences. The reason — customer signal, business need, technical necessity.
+
+### Acceptance Criteria
+3-7 specific, testable conditions for "done."
+
+### Dependencies
+What this needs that we don't have. (If empty, say "none identified.")
+
+### Metrics
+1-2 specific things we'll measure post-launch.
+
+### Out of Scope
+2-3 things this isn't. Yes, even for small work.
+
+**Example:**
+
+> **Context:** Customer support has flagged that users on mobile can't easily share their portfolio summary as PDF. Currently 12 tickets/month requesting this.
+>
+> **What we're building:** Add "Share as PDF" option to the portfolio view on mobile. PDF includes positions, performance, and last update timestamp. Generated server-side, attached to email or saved locally.
+>
+> **Why:** Mobile-first users need this for client meetings; competitor has the feature; low-effort high-satisfaction win.
+>
+> **Acceptance criteria:**
+> - User can tap "Share" → "PDF" on portfolio view
+> - PDF generates within 5 seconds
+> - PDF is identical structurally on iOS and Android
+> - PDF includes user's display preferences (light/dark, currency)
+> - Email share or local save both work
+> - Audit log captures PDF generation events
+>
+> **Dependencies:** None identified (uses existing PDF generation service).
+>
+> **Metrics:**
+> - Adoption: % of mobile users who use PDF export within 30 days of launch
+> - Support: PDF-related tickets reduced to 0 within 90 days
+>
+> **Out of scope:**
+> - Customizable PDF templates
+> - PDF generation on web (mobile only)
+> - Other export formats (CSV, Excel)
+
+**Anti-patterns:**
+- Mini-PRD that's 3 pages long (just write a Standard PRD)
+- Acceptance criteria that aren't testable
+- "We'll figure out metrics later"
+- Skipping out of scope because "it's small"
+
+The Mini-PRD discipline: **if you can't fit it on one page, the work is bigger than you think.** That's information; act on it.
+
+---
+
+## Template 5: Google-Style Design Doc
+
+**When to use:**
+- Big Tech / engineering-driven team where design docs are the norm
+- Significant technical decisions needed alongside product decisions
+- Engineering team needs deep context on alternatives
+- Reviewers include senior engineers who'll critique design choices
+- **Customer profiles:** Big Tech (primary), modern engineering-led product teams
+
+**Length:** 4-10 pages typically. Engineering-readable; not marketing-readable.
+
+**Structure:**
+
+### Context
+What's the situation. What's been tried. Why we're considering this now.
+
+### Goals
+What this work achieves. Specific and measurable.
+
+### Non-Goals
+What this work explicitly doesn't address.
+
+### Design (Detailed)
+The proposed solution. This section is longer than in a typical PRD because the design IS partially the spec at Big Tech.
+
+Includes:
+- Architecture overview
+- Key components and responsibilities
+- Data model
+- API contracts
+- User-facing behavior
+
+### Alternatives Considered
+**This section is the differentiator.** For each alternative:
+- What it would look like
+- Why it was considered
+- Why it was rejected (or could still be considered)
+- Trade-offs
+
+If your design doc has only one option, reviewers will assume you didn't think hard enough. At Google, "alternatives considered" sections often run 2-3 pages.
+
+### Trade-offs
+What we're giving up. Honest.
+- This design optimizes for X at the cost of Y
+- Why X is more important than Y in this context
+- When that calculus might change
+
+### Privacy, Security, Reliability
+Mandatory sections at most Big Tech firms.
+
+**Privacy:**
+- What user data is touched
+- How data flows
+- Privacy review status
+- Data retention
+
+**Security:**
+- Threat model
+- Authentication and authorization
+- Sensitive data handling
+
+**Reliability:**
+- SLO targets
+- Failure modes and graceful degradation
+- Monitoring and alerting
+
+### Cost
+- Engineering time (dev + ops)
+- Infrastructure cost (compute, storage, bandwidth)
+- Ongoing maintenance burden
+- Total cost of ownership over 2-3 years
+
+### Launch Plan
+- Rollout strategy (canary, percentage rollout, regional)
+- Feature flags
+- Rollback plan
+- Success criteria for each rollout stage
+
+### Open Questions
+What's still being decided.
+
+**Example (Alternatives section):**
+
+> **Alternatives Considered:**
+>
+> **Option A: Real-time WebSocket-based reconciliation**
+> Direct WebSocket connection between our system and the downstream risk system. Pros: lowest latency (sub-second). Cons: tight coupling; harder to scale; complex failure modes; downstream system doesn't currently support WebSockets at our query volume. Rejected primarily on the last point — would require their team to commit to WebSocket support, which they've declined.
+>
+> **Option B: Polling-based reconciliation (selected)**
+> Our system polls downstream every 30 seconds during market hours, less frequently after. Pros: works with current downstream API; loosely coupled; easy to reason about. Cons: higher latency than real-time; risk of missed state changes between polls. Mitigations: idempotent reconciliation; checksum-based change detection.
+>
+> **Option C: Event-driven via shared message queue**
+> Both systems publish to a shared Kafka cluster; reconciliation engine consumes. Pros: scalable; decoupled. Cons: requires significant infrastructure investment; both teams need to publish to shared queue (downstream team would need 6+ months of work). Rejected on timeline.
+>
+> **Option D: Periodic batch reconciliation**
+> Once or twice daily, full reconciliation batch. Pros: simplest. Cons: too slow to catch issues (current behavior; this is what we're improving). Rejected — doesn't solve the problem.
+
+**Anti-patterns specific to Design Docs:**
+- "Alternatives Considered" section with one weak alternative (or none)
+- Privacy/Security/Reliability sections marked "TBD" or skipped
+- Cost section ignored ("infrastructure team will figure it out")
+- Reads like marketing content (wrong audience)
+- No actual technical depth — reviewers see right through this
+
+**For Aegis context:** when a Big Tech PM asks for help writing a "PRD," default to this template structure unless they specify otherwise. Big Tech organizational norms expect design-doc-style documents even when called PRDs.
+
+---
+
+## Template 6: Tech Spec / Engineering Design Doc
+
+**When to use:**
+- Implementation-focused work where the "what" is settled
+- Complex technical work needing detailed engineering alignment
+- Companion document to a PRD (PRD says what; tech spec says how)
+- Engineering-led work where product is light-touch
+- **Customer profiles:** All — particularly for engineering-heavy work
+
+**Length:** 5-15 pages. More technical depth than a PRD; more product-aware than pure architecture docs.
+
+**Structure:**
+
+### Background
+What we're building (link to PRD if separate). Why this technical approach.
+
+### Requirements (from PRD)
+The product requirements this implementation addresses. Reference the PRD; don't duplicate.
+
+### Architecture
+- System architecture (with diagram)
+- Components and their responsibilities
+- How this fits into existing systems
+- New services, libraries, or infrastructure
+
+### API Design
+- Public and internal APIs
+- Request/response formats
+- Authentication and authorization
+- Versioning strategy
+- Backward compatibility
+
+### Data Model
+- Database schema changes
+- New tables, columns, indexes
+- Migration strategy
+- Data retention and archival
+
+### Security Considerations
+- Threat model for this work
+- Sensitive data handling
+- Access controls
+- Audit logging
+
+### Performance Considerations
+- Expected load
+- Latency targets
+- Caching strategy
+- Database query analysis
+- Scalability plan
+
+### Error Handling and Failure Modes
+- What can fail
+- How we detect failure
+- How we recover
+- Customer-visible behavior under failure
+
+### Testing Strategy
+- Unit test coverage approach
+- Integration test approach
+- End-to-end test scenarios
+- Performance testing
+- Load testing
+
+### Migration Plan (if applicable)
+- Data migration steps
+- Cutover strategy
+- Rollback plan
+- Customer communication
+
+### Rollout Plan
+- Environments (dev → staging → prod)
+- Feature flag strategy
+- Canary or percentage rollout
+- Monitoring during rollout
+
+### Operational Considerations
+- New monitoring and alerts
+- Runbook entries
+- On-call impact
+- Capacity planning
+
+### Open Issues
+Technical decisions still being made.
+
+**Tech Spec vs Design Doc:**
+- Design doc is more product-aware; bridges product and engineering
+- Tech spec is more implementation-detailed; targeted at engineers building the thing
+- They can be combined (especially in smaller orgs); separated in larger ones
+
+**Anti-patterns specific to Tech Specs:**
+- Solution-only (no requirements traceability — you can't tell if the solution addresses the problem)
+- Migration plan assumed easy (it never is)
+- Testing strategy bullet-point list rather than actual approach
+- Operational considerations skipped (then surprises come on-call)
+- No failure-mode analysis
+
+---
+
+## Template 7: AI/ML Feature PRD
+
+**When to use:**
+- Building a feature powered by ML model(s)
+- Deploying a new model to production
+- AI-first product work
+- **Customer profiles:** All — particularly relevant for Aegis itself and customers building AI products
+
+**Why a separate template:** AI/ML work has fundamentally different uncertainty characteristics than typical software work. You don't know if the model will work until you build it; you don't know if customers will trust it until you ship it; failure modes are statistical rather than logical. The template structure forces you to address these explicitly.
+
+**Structure:**
+
+### Hypothesis
+The specific bet you're making. Format:
+- "We believe that [building X] for [customer Y] will result in [outcome Z], because [evidence/reasoning]."
+- "We will know we're right when [observable measure]."
+- "We will know we're wrong when [observable failure signal]."
+
+### Customer Problem
+Same as standard PRD. Critically: **the customer doesn't care about your model.** They care about their problem. Frame the problem in their terms.
+
+### Why AI/ML for This Problem
+Why is ML the right tool here, vs rules, vs heuristics, vs human-in-loop, vs simply not solving it?
+- What pattern in the data is the model exploiting?
+- Why do we believe ML can find it?
+- What would make a non-ML approach insufficient?
+
+This section saves you from "AI for the sake of AI" — a common modern failure mode.
+
+### Data Approach
+- What data do we have?
+- What data do we need?
+- Data quality issues
+- Labeling approach (if supervised learning)
+- Privacy considerations for training data
+- Bias and fairness considerations
+
+### Model Approach
+- Model type (classification, regression, generative, recommendation, etc.)
+- Approach (custom model, fine-tuned foundation model, prompted LLM, off-the-shelf API)
+- Why this approach over alternatives
+- Computational cost and latency profile
+
+### Evaluation Criteria
+- Offline metrics (precision, recall, F1, AUC, etc. — appropriate for the task)
+- Online metrics (the actual customer-facing outcome)
+- Calibration metrics (does the model's confidence match reality?)
+- Fairness metrics across customer segments
+- Comparison to baseline (heuristic, current behavior, simple alternative)
+
+### Failure Modes
+What happens when the model is wrong?
+- Customer-visible behavior under wrong predictions
+- Detection of model failures
+- Graceful degradation path
+- Human-in-loop fallback
+
+This section is often skipped and kills products. Plan for failure explicitly.
+
+### Privacy and Security Considerations
+- Training data privacy
+- Inference data privacy (does prompt data leak?)
+- Model artifact security
+- Adversarial robustness considerations
+
+### Cost Considerations
+- Training cost (one-time and retraining)
+- Inference cost per prediction
+- Total cost at expected volume
+- Cost vs alternative approaches
+
+### Monitoring Plan
+- Model performance monitoring (drift detection)
+- Data drift monitoring
+- Customer feedback capture
+- Periodic re-evaluation cadence
+
+### Sunset Criteria
+**The most-skipped section.** Under what conditions do we turn this off?
+- Performance degrades below threshold X
+- Customer adoption stays below Y after Z weeks
+- Cost-to-value ratio degrades
+- Better approach becomes available
+
+Saying upfront when you'd kill the feature makes it possible to actually kill it later.
+
+### Trust and Transparency
+- How do customers know what the AI is doing?
+- Explanation/interpretability
+- User controls (override, opt-out, feedback)
+- Communication when AI is making a decision vs when human is
+
+### 14. Agentic AI Systems (Extension for Autonomous Agents)
+
+[For products where the AI takes autonomous multi-step actions — not just generates content. This includes agent frameworks, tool-using LLMs, multi-agent systems, and autonomous workflows like Aegis itself.]
+
+**Agent architecture:**
+- What actions can the agent take autonomously?
+- What tools does the agent have access to? (APIs, databases, external services)
+- What is the agent's decision-making loop? (Observe → Think → Act → Reflect)
+- What's the maximum chain length before requiring human check-in?
+
+**Autonomy boundaries:**
+- What can the agent do WITHOUT human approval?
+- What requires human approval before acting?
+- What the agent should NEVER do (hard boundaries)
+- How do boundaries differ by user role / permission level?
+
+**Tool use and selection:**
+- Which tools are available to the agent?
+- How does the agent select the right tool for a task?
+- What happens when the wrong tool is selected? (Recovery, fallback)
+- Rate limits and cost controls on tool calls
+- Tool call audit trail (every external action logged)
+
+**Multi-turn memory and context:**
+- How does the agent maintain state across turns?
+- What's the context window management strategy?
+- How does the agent handle context overflow?
+- What's persisted vs ephemeral?
+- Memory isolation between users / tenants
+
+**Agent-specific failure modes:**
+
+| Failure mode | Description | Detection | Mitigation |
+|---|---|---|---|
+| Infinite loop | Agent repeats actions without progress | Loop counter, timeout | Max iteration limit; human escalation |
+| Tool misuse | Agent calls wrong API or sends wrong parameters | Output validation | Parameter validation; sandboxing |
+| Hallucinated tool call | Agent invents a tool that doesn't exist | Tool registry validation | Strict tool enumeration |
+| Cascading error | One failed action causes chain of failures | Error propagation tracking | Circuit breaker; graceful degradation |
+| Scope creep | Agent exceeds intended action boundaries | Action boundary checking | Explicit permission model |
+| Confidentiality leak | Agent shares data across context boundaries | Tenant isolation audit | Strict context scoping |
+
+**Human escalation triggers:**
+- When should the agent stop and ask the human?
+- Confidence thresholds for autonomous action
+- High-stakes action categories requiring confirmation
+- Escalation UX (how does the handoff feel?)
+
+**Safety and oversight:**
+- Can a human undo agent actions? How quickly?
+- Audit trail completeness (every action, every decision, every tool call)
+- Kill switch (emergency stop for the agent)
+- Rate limiting on agent-initiated actions
+- Monitoring dashboards for agent behavior
+
+**Cost management:**
+- Cost per agent session (LLM calls + tool calls + compute)
+- Cost ceiling per user per day/month
+- Cost alerting thresholds
+- Optimization strategy (caching, cheaper models for simpler tasks)
+
+**Testing strategy for agents:**
+- Eval set of common agent tasks with expected outcomes
+- Adversarial testing (what if the user tries to manipulate the agent?)
+- Regression testing across model versions
+- End-to-end agent flow testing (not just individual tool calls)
+- Red-teaming for safety-critical boundaries
+
+**For Aegis specifically:** Aegis IS an agentic system. Every feature PRD for Aegis should address autonomy boundaries, tool use, human escalation, and cost management. This section isn't optional for Aegis's own product development — it's the core of what makes Aegis trustworthy.
+
+**Anti-patterns specific to AI/ML PRDs:**
+- "We'll use AI to improve X" without specifying what AI, what data, what model
+- No baseline comparison (AI vs simpler alternatives)
+- Failure modes section blank or hand-wavy
+- No sunset criteria (nobody plans to kill features they're proud of, but AI features especially require this)
+- Treating model performance as binary (works/doesn't) instead of statistical
+- Customer trust considerations skipped
+
+**For Aegis context:** Aegis itself is an AI product. The agent advising customers on AI/ML PRDs should especially internalize the failure-modes and sunset-criteria emphasis — these are areas where most AI products fail.
+
+---
+
+## Template 8: API/Platform PRD
+
+**When to use:**
+- Building an internal platform serving multiple teams
+- Building a public API or developer-facing product
+- Aladdin-style internal capabilities
+- Reusable infrastructure or libraries
+- **Customer profiles:** Big Tech (most common), Financial services (Aladdin pattern), Enterprise
+
+**Length:** 6-12 pages. Platform PRDs are denser than feature PRDs because the consumers are sophisticated.
+
+**Structure:**
+
+### Audience
+**Critical first section.** Who consumes this API/platform?
+- Which teams or which external developers?
+- Their technical sophistication
+- Their use cases
+- Their scale (queries per second, data volume)
+
+The answer to "who's the customer" is different for platforms than for features. Your customer is another engineering team or external developers — not end users.
+
+### Capability Provided
+What this API/platform enables consumers to do. In their language, not yours.
+
+### Use Cases
+Specific scenarios consumers will use this for. Walk through them.
+
+### Interface Contract
+- API surface (endpoints, methods, data types)
+- Request/response formats with examples
+- Authentication and authorization
+- Rate limits
+- Error responses
+
+### Versioning Strategy
+- How do we version (URL path, header, no version)?
+- How do we communicate version changes?
+- How do consumers migrate to new versions?
+
+### Performance SLAs
+- Latency targets (p50, p95, p99)
+- Throughput targets
+- Scaling characteristics
+- What consumers can rely on
+
+### Reliability SLAs
+- Availability target (99.9%, 99.99%, etc.)
+- Maintenance windows
+- Failure mode behavior
+- Disaster recovery
+
+### Migration Support (For Platform Replacements)
+If replacing existing capability:
+- Migration path for current consumers
+- Tooling provided
+- Timeline expectations
+- Coexistence period
+
+### Deprecation Policy
+**Critical for trust.** When and how do we deprecate?
+- Notice period (often 12-24 months at scale)
+- Communication plan
+- Migration tooling
+- Forced cutover behavior (if any)
+
+Internal platforms that break consumers' trust by sudden deprecation lose customer adoption permanently. Document deprecation policy upfront.
+
+### Support Model
+- How do consumers get help?
+- Office hours, Slack channel, ticket system
+- Response time expectations
+- Escalation paths
+
+### Documentation Approach
+- API reference (auto-generated)
+- Tutorials and getting started
+- Architecture and conceptual docs
+- Change log
+
+### Onboarding Path
+How does a new consumer team start using this?
+- Discovery (how do they find it?)
+- Evaluation (how do they assess fit?)
+- Integration (steps to integrate)
+- Production readiness
+
+### Success Metrics
+- Adoption (number of consumer teams using it, growth rate)
+- Health (uptime, latency, error rates)
+- Satisfaction (NPS from consumer teams, support ticket trends)
+- Cost (cost per query, total cost of ownership)
+
+**Aladdin Pattern Considerations (for Financial Services):**
+- Internal platform stability is the primary feature
+- Backward compatibility maintained for years
+- Versioned APIs with long deprecation windows (often 12-24 months)
+- Strict performance and availability SLAs
+- "Boring is beautiful" — innovation has high downstream cost when consumers break
+
+**Anti-patterns specific to API/Platform PRDs:**
+- Audience section vague ("internal users")
+- No deprecation policy stated (guarantees future trust loss)
+- Performance SLAs aspirational rather than committed
+- Documentation strategy "we'll write some docs" (you won't, or they'll be bad)
+- Treating platform as project (with end date) rather than ongoing product
+
+---
+
+## Template 9: Migration / Refactor PRD
+
+**When to use:**
+- Migrating from one system to another (database migration, platform migration)
+- Significant refactoring with customer-facing or internal-facing impact
+- Replatforming
+- Tech-debt-driven work that needs justification
+- **Customer profiles:** All — particularly enterprise contexts
+
+**Why a separate template:** Migration PRDs are different from feature PRDs because the customer benefit is often indirect (faster shipping later, lower cost, more reliable), risk is higher (you can break what already works), and the "no" option is "stay where we are" rather than "build something else."
+
+**Structure:**
+
+### Current State
+- What exists today
+- How it works (briefly)
+- Pain points and limitations
+- Cost of staying (technical debt, operational cost, lost opportunity)
+
+### Future State
+- What we're moving to
+- How it will work
+- Specific capabilities gained
+- Cost of getting there
+
+### Why Migrate
+The case for action. Specifically:
+- Cost of staying > cost of moving (with numbers)
+- Strategic capability needed for future work
+- Risk reduction (security, compliance, scale)
+- Specific blockers to upcoming work
+
+This section is where most migration PRDs fail. "Tech debt" is not a sufficient reason. "Tech debt that prevents X strategic capability we need by Y date" is sufficient.
+
+### Migration Approach
+- Big bang vs phased migration
+- Coexistence period (if phased)
+- Data migration strategy
+- Cutover plan
+- Rollback plan
+
+### Customer / Consumer Impact
+- What changes for them
+- What they need to do
+- Communication plan
+- Support during migration
+
+### Success Metrics
+- Migration completion criteria
+- Performance/cost/reliability improvements
+- Customer impact metrics (negative or neutral is the goal — migrations shouldn't degrade the customer experience)
+
+### Risks
+Specifically:
+- What could go wrong during migration
+- Rollback feasibility for each risk
+- Stuck-in-the-middle scenarios
+
+### Sunset Plan for Old System
+- When does the old system get turned off?
+- What needs to be true before turning it off?
+- Who's accountable for sunset completion?
+
+**The migration PRD honesty test:** can you articulate what we lose if we DON'T do this migration? If you can't, the migration probably isn't justified — or you haven't found the real reason yet.
+
+**Common migration patterns:**
+
+**Strangler Fig:** New system gradually replaces old; both run in parallel; functionality migrated piece by piece. Pros: lower risk; reversible. Cons: slow; coexistence is operational burden.
+
+**Big Bang Cutover:** Old system off, new system on, single moment. Pros: fast; clean state. Cons: high risk; difficult rollback.
+
+**Parallel Run:** Both systems run with same inputs; outputs compared; new system "shadow" until trusted. Pros: data validation. Cons: 2x infrastructure cost during migration.
+
+**Anti-patterns specific to Migration PRDs:**
+- "Tech debt" as primary justification with no business case
+- No rollback plan for each migration phase
+- Sunset of old system as "phase 4" with no specifics (it never happens)
+- Customer impact section claims zero impact (rarely true)
+- Cost of migration grossly underestimated (always)
+
+---
+
+## Template 10: Financial Services Feature PRD
+
+**When to use:**
+- Feature development at financial services / asset management firms
+- Any feature touching trade lifecycle, risk, or regulatory reporting
+- Feature with MNPI implications
+- Feature requiring compliance or audit review
+- **Customer profiles:** Financial services (BlackRock, State Street, Vanguard, JPM AM, Goldman AM, Pimco, Citadel — see Part 19 of agile_scrum.txt)
+
+**Why a separate template:** Financial services features have constraints — regulatory, audit, MNPI, change governance — that generic PRDs underspecify. The structure forces explicit treatment of these from the start.
+
+**Length:** 8-15 pages. More than a typical PRD because compliance considerations are first-class.
+
+**Structure:**
+
+### 1. Document Control
+Standard, plus:
+- Compliance reviewer (assigned)
+- Risk reviewer (assigned)
+- Information barrier zone(s) affected
+- Distribution restricted to information-barrier-appropriate personnel
+
+### 2. Trade Lifecycle Phase
+Where in the lifecycle does this feature operate?
+- Pre-trade (research, idea generation, portfolio construction, risk analysis)
+- Trade execution (order routing, execution algorithms, market data)
+- Post-trade (settlement, reconciliation, allocation, custodian integration)
+- Regulatory reporting (CAT, MiFID II, EMIR, etc.)
+
+The phase determines latency requirements, change governance, and compliance considerations.
+
+### 3. Customer Problem
+Same as standard PRD. For internal users (portfolio managers, traders, operations), specify which desk/function. For external clients, specify segment (institutional, retail, advisory).
+
+### 4. Goals and Non-Goals
+Standard, plus:
+- Explicit non-goals around regulatory expansion ("this does NOT trigger new reporting obligations")
+- Explicit non-goals around MNPI ("this does NOT cross information barriers")
+
+### 5. Regulatory Considerations
+**Mandatory section.** For each applicable regulation:
+- Which regulation applies (SEC, FINRA, MiFID II, FCA, MAS, SEBI, etc.)
+- What the regulation requires
+- How this feature complies
+- Reporting obligations (new or modified)
+- Recordkeeping requirements
+
+If multiple jurisdictions apply (multi-region deployment), address each.
+
+### 6. Information Barrier Impact
+- Which business units / information barrier zones are involved?
+- Does this feature cross any information barriers?
+- If yes, what mitigations? (access controls, data segregation, audit logging)
+- Has compliance reviewed and approved the IB design?
+
+### 7. MNPI Handling
+- Does this feature touch material non-public information?
+- If yes:
+  - What MNPI is involved
+  - Who has access (and shouldn't have access)
+  - Logging and audit requirements
+  - Segregation from other systems
+- If no, explicit statement that MNPI was considered and not present
+
+### 8. Production Change Governance
+- Change classification (standard, normal, emergency per ITIL)
+- Required change windows (market hours, after-hours, weekend)
+- CAB approval required (yes/no)
+- Dual control / four-eyes principle implementation
+- Rollback procedure
+
+### 9. Audit Trail Design
+- What user actions are logged
+- What system actions are logged
+- Log retention (typically 7 years for SEC purposes)
+- Log access controls
+- Log integrity (immutable, signed, etc.)
+
+### 10. Risk Assessment
+- Operational risk introduced
+- Market risk (if any)
+- Reputational risk
+- Mitigations for each
+- Risk acceptance from risk function (signed off by name)
+
+### 11. Functional Requirements
+Standard, but explicit about:
+- Real-time vs near-real-time vs batch (different SLAs)
+- Performance requirements (latency budget, especially for trade-path features)
+- Failure modes and degradation behavior
+
+### 12. Integration Requirements
+- Upstream systems (where data comes from)
+- Downstream systems (where data goes)
+- Reference data dependencies
+- Market data dependencies
+
+### 13. Multi-Region Considerations
+- Which regions does this deploy to?
+- Data residency requirements per region
+- Regional regulatory variations
+- Holiday calendar implications (if batch processing)
+
+### 14. Vendor / Third-Party Considerations
+If using external vendors:
+- Vendor risk assessment status
+- SOC 2 Type II / ISO 27001 status
+- Data Processing Agreement
+- Sub-processors
+- Exit terms
+
+### 15. Compliance Review Checklist
+Before submitting for compliance review, confirm:
+- [ ] Regulatory analysis complete
+- [ ] MNPI analysis complete
+- [ ] Information barrier review complete
+- [ ] Audit trail design reviewed
+- [ ] Risk assessment complete
+- [ ] Multi-region implications addressed
+- [ ] Vendor risk addressed (if applicable)
+- [ ] Compliance reviewer assigned
+- [ ] Risk reviewer assigned
+
+### 16. Success Metrics
+Standard, with attention to:
+- Compliance metrics (reportable events, audit findings)
+- Operational metrics (incidents, errors)
+- Business metrics (efficiency, revenue impact)
+
+### 17. Open Questions
+Standard, with explicit attention to compliance and risk questions.
+
+**Anti-patterns specific to Financial Services PRDs:**
+- Regulatory considerations as afterthought ("compliance will review at the end")
+- MNPI handling not addressed
+- Audit trail as engineering decision rather than compliance-driven design
+- "Standard change" classification when change is actually significant
+- Multi-region treated as engineering issue (it's also a regulatory and product issue)
+- Vendor risk skipped because "we already use this vendor" (usage in new context requires fresh review)
+
+**For Aegis context (selling INTO financial services):** the customer's PRDs will look like this. The agent should produce content fitting this structure when context indicates financial services. Equally important: Aegis itself, as a vendor, must understand these considerations to be deployable in this context.
+
+---
+
+## Template 11: Enterprise B2B PRD (Services Delivery)
+
+**When to use:**
+- Services delivery to enterprise client (Indian IT services context)
+- Feature scope is contract-bound
+- Multiple stakeholders on client side
+- Acceptance criteria have financial/contractual implications
+- **Customer profiles:** Indian IT services (Infosys, TCS, Wipro, HCL, Accenture)
+
+**Why a separate template:** Services delivery PRDs are closer to Statements of Work than typical product PRDs. They serve dual purpose: alignment AND contractual clarity.
+
+**Structure:**
+
+### 1. Engagement Context
+- Client name, engagement code
+- Statement of Work reference
+- Engagement timeline (start, milestones, end)
+- Engagement manager and technical lead
+
+### 2. Client Stakeholders
+- Decision makers (with names and roles)
+- Subject matter experts (who has the domain knowledge)
+- Approvers (who signs off on acceptance)
+- Operational contacts (day-to-day)
+
+### 3. Business Context
+- Why client is doing this work
+- Strategic significance to client
+- Internal client politics if relevant (not in writing necessarily)
+- Success criteria from client's perspective
+
+### 4. Functional Scope
+- Specific capabilities being delivered
+- Acceptance criteria per capability (these will be referenced in client signoff)
+- Detailed enough that "done" is unambiguous
+
+### 5. Technical Scope
+- Architecture (high-level)
+- Integration with client systems
+- Data flows
+- Security and access controls
+
+### 6. Out of Scope
+**Critical for services delivery.** Explicitly listing what's NOT in scope prevents disputes later.
+- Specific items not included
+- Why they're out of scope (client decision, separate contract, future phase)
+- Process for adding scope (change request)
+
+### 7. Client Responsibilities
+What the client must do for this work to succeed:
+- Access provisioning
+- Subject matter expert availability
+- Decision-making timelines
+- Test data provision
+- UAT participation
+
+If client doesn't deliver on these, timelines slip — and the contract should reflect that.
+
+### 8. Acceptance Criteria
+What constitutes "done" from the client's perspective. References:
+- Functional acceptance (per capability)
+- UAT scenarios
+- Performance acceptance criteria
+- Security acceptance
+- Documentation acceptance
+
+### 9. Delivery Plan
+- Sprint cadence
+- Deliverable schedule
+- Demo and review cadence
+- UAT timeline
+- Production deployment
+
+### 10. Change Request Process
+How scope changes are evaluated and incorporated:
+- Submission process
+- Impact analysis (cost, schedule)
+- Approval levels by impact size
+- Documentation requirements
+
+### 11. Risk Register
+- Risks identified at engagement start
+- Mitigation plans
+- Owners
+- Escalation triggers
+
+### 12. Success Metrics
+- Delivery metrics (on-time, on-budget, on-scope)
+- Quality metrics (defect rates, UAT cycles)
+- Client satisfaction
+- Knowledge transfer effectiveness
+
+### 13. Knowledge Transfer Plan
+For engagements that will hand back to client:
+- Documentation deliverables
+- Training plan
+- Support transition
+
+### 14. Engagement Closure
+- Final acceptance process
+- Warranty period
+- Support transition
+- Lessons learned review
+
+**Anti-patterns specific to Enterprise B2B PRDs:**
+- Acceptance criteria too vague (creates disputes)
+- Out of scope section missing or thin (creates scope creep without payment)
+- Client responsibilities not documented (client delays attributed to vendor)
+- Change request process informal (changes happen without compensation)
+- Knowledge transfer as afterthought (engagement ends badly)
+
+**For Aegis context (selling tools to IT services firms):** these firms write PRDs for their CLIENTS using this structure. The Aegis agent should be able to help generate these for the firm's client engagements.
+
+---
+
+## Template 12: B2B SaaS PRD
+
+**When to use:**
+- Any feature in a multi-tenant SaaS product sold to businesses
+- Features that differ by plan tier (free/starter/pro/enterprise)
+- Features involving admin vs end-user role split
+- Integration, SSO, provisioning, or enterprise readiness features
+- Features with billing, entitlement, or packaging implications
+
+**When NOT to use:**
+- Consumer products (use Standard or Mini-PRD)
+- Internal tools (use Mini-PRD or Tech Spec)
+- One-off custom work for a single customer (use Client Engagement PRD)
+
+**Template (extending Standard PRD with SaaS-specific sections):**
+
+```
+# [Feature Name] — B2B SaaS PRD
+
+[Standard PRD header: Author, Reviewers, Status, Date, Linked Docs]
+
+[Standard PRD sections: TL;DR, Strategic Context, Target Users, Problem Statement, Goals/Non-Goals, Success Metrics, Solution Overview, Requirements]
+
+## B2B SaaS-Specific Sections
+
+### Plan / Tier Impact
+
+**Which plans get this feature?**
+- [ ] Free
+- [ ] Starter
+- [ ] Professional
+- [ ] Enterprise
+- [ ] Custom / negotiated
+
+**Gating logic:**
+[Hard gate (feature invisible on lower plans) vs soft gate (feature visible but upgrade prompt) vs usage limit (available with caps)]
+
+**Upgrade path:**
+[What does the user see when they're on a plan that doesn't include this? What's the upgrade CTA? Where does it point?]
+
+**Grandfathering:**
+[If this changes what existing plans include, what happens to current customers? Grandfather existing access? Migrate on renewal? Force upgrade?]
+
+### Admin vs End-User Experience
+
+**Admin experience:**
+- [What does the admin configure, control, or manage?]
+- [Admin console changes needed]
+- [Admin notifications or reporting]
+
+**End-user experience:**
+- [What does the individual user see and do?]
+- [How does admin configuration affect end-user experience?]
+
+**Permission model:**
+- [What new permissions does this feature require?]
+- [Who can grant them? At what level (org, workspace, project)?]
+
+### Multi-Tenancy Considerations
+
+**Data isolation:**
+[Is tenant data properly isolated? How? Any cross-tenant concerns?]
+
+**Noisy neighbor risk:**
+[Can one tenant's usage of this feature degrade performance for others?]
+
+**Per-tenant configuration:**
+[Does this feature need per-tenant configuration? How?]
+
+**Data residency:**
+[Does this feature respect data residency requirements for enterprise customers? EU, India, etc.]
+
+### Integration Requirements
+
+**API impact:**
+[New endpoints? Changed endpoints? Breaking changes? Versioning?]
+
+**Webhook events:**
+[New events emitted? Event schema?]
+
+**SSO / SCIM impact:**
+[Does this feature interact with identity provisioning?]
+
+**Third-party integrations:**
+[Jira, Slack, GitHub, Salesforce — does this feature need to integrate? How?]
+
+### Customer Lifecycle Targeting
+
+**Who is this for in the customer lifecycle?**
+- [ ] Acquisition (attracts new customers)
+- [ ] Activation (helps new customers reach value faster)
+- [ ] Retention (keeps existing customers)
+- [ ] Expansion (drives upgrades or add-on purchases)
+- [ ] Advocacy (creates champions who refer)
+
+**Impact on key SaaS metrics:**
+- Trial-to-paid conversion: [Expected impact]
+- Net revenue retention: [Expected impact]
+- Logo churn: [Expected impact]
+- Expansion revenue: [Expected impact]
+
+### Customer Success Implications
+
+**Support impact:**
+[Does this create new support tickets? Reduce them? Require new support documentation?]
+
+**CSM talking points:**
+[How should Customer Success Managers position this to existing customers?]
+
+**Onboarding impact:**
+[Does this change the onboarding flow? First-time user experience?]
+
+### Enterprise Readiness Checklist
+
+- [ ] Audit logging for this feature
+- [ ] Admin controls and permissions
+- [ ] SSO compatibility
+- [ ] API access
+- [ ] Bulk operations (import/export)
+- [ ] Compliance documentation updated
+- [ ] Data retention and deletion support
+- [ ] SOC 2 implications addressed
+
+### Migration for Existing Customers
+
+[If this changes existing behavior:]
+
+**Migration approach:**
+[Opt-in? Automatic? Phased? Per-plan?]
+
+**Communication plan:**
+[How do existing customers learn about this? In-app, email, CSM outreach?]
+
+**Rollback:**
+[Can customers revert to the old behavior if this doesn't work for them?]
+```
+
+**Senior PM commentary:**
+
+B2B SaaS PRDs must address the plan/tier question explicitly. "Which customers get this?" is the first question every CSM and sales rep will ask. If the PRD doesn't answer it, the team decides ad hoc and creates inconsistency.
+
+The most common B2B SaaS PRD failure: treating all users as equal. Enterprise customers and self-serve customers have different needs, different admin structures, different integration expectations. A PRD that doesn't distinguish between admin and end-user experience will produce a feature that satisfies neither.
+
+The Customer Lifecycle Targeting section forces the PM to think about WHY this feature matters commercially. "It's a nice feature" is not a business case. "It drives trial-to-paid conversion by 15%" is.
+
+---
+
+## Template 13: Product Strategy / Vision Document
+
+**When to use:**
+- Annual or semi-annual product strategy setting
+- New product area exploration
+- Major pivot or strategic shift
+- Investor or board-level communication of product direction
+- Aligning a product organization of 10+ PMs
+
+**When NOT to use:**
+- This is NOT a PRD — it doesn't specify features
+- Don't write a strategy doc when you need to ship a feature (write a PRD)
+
+**Template:**
+
+```
+# [Product Name] — Product Strategy
+
+**Author:** [Product leader]
+**Status:** Draft / Reviewing / Active
+**Date:** [Date]
+**Horizon:** [Typically 1-3 years]
+**Review cadence:** [Quarterly]
+
+## Product Vision
+
+[Two to three sentences. The world we're building toward. Aspirational but specific enough to guide decisions. "Enable every product manager to make data-driven decisions without a data team" is a vision. "Be the best product tool" is not.]
+
+## Market Thesis
+
+[What do we believe about the market that, if true, creates a large opportunity?]
+
+### Market landscape
+[Size, growth, key trends. Brief — not a market report, just enough to ground the thesis.]
+
+### The shift we're betting on
+[What's changing that creates an opening? Regulatory shift? Technology shift? Behavior shift? Competitive vacuum?]
+
+### Timing
+[Why now? What's the window? What happens if we're late?]
+
+## Target Market and ICP (Ideal Customer Profile)
+
+### Primary ICP
+[Specific: company size, industry, geography, maturity, buyer persona, budget. "B2B SaaS companies with 50-500 employees in India and Southeast Asia, with at least one dedicated PM, currently spending $0-$5K/month on PM tooling."]
+
+### Secondary ICP
+[Adjacent segments worth monitoring but not optimizing for yet.]
+
+### Who we're NOT targeting
+[Explicit. Protects focus.]
+
+## Competitive Landscape
+
+[Brief. Not a full competitive analysis — just enough to show awareness.]
+
+### Direct competitors
+[Who competes head-to-head? Their strengths and weaknesses relative to us.]
+
+### Indirect competitors / substitutes
+[What do customers use instead, even if it's not a "competitor"? (Spreadsheets, email, nothing.)]
+
+### Our differentiation
+[What do we do that competitors can't or won't? Be honest — if the answer is "nothing yet," that's important to know.]
+
+## Strategic Pillars
+
+[3-5 strategic bets for the horizon. Each should be:
+- Outcome-oriented (not feature-oriented)
+- Measurable
+- Debatable (reasonable people could disagree)]
+
+### Pillar 1: [Name]
+- **Thesis:** [What we believe]
+- **Key outcome:** [What success looks like]
+- **Key initiatives:** [Major workstreams that advance this pillar]
+- **Key risk:** [What could make this wrong]
+
+### Pillar 2: [Name]
+[...]
+
+### Pillar 3: [Name]
+[...]
+
+## What We Won't Do
+
+[Equally important as what we will. Every strategy that doesn't exclude something isn't a strategy — it's a wish list.]
+
+- [Adjacent opportunity we're explicitly passing on, and why]
+- [Capability we're not building, and why]
+- [Market we're not entering, and why]
+
+## Capability Roadmap
+
+[Quarters, not features. What capabilities emerge over time. NOT a feature list with dates.]
+
+| Quarter | Capability theme | Key outcome |
+|---|---|---|
+| Q3 2026 | [Theme] | [What customers can do that they couldn't before] |
+| Q4 2026 | [Theme] | [...] |
+| H1 2027 | [Theme] | [...] |
+
+## How We Win
+
+[The theory of victory. Not just "build better features" — the strategic logic of how we compound advantage over time.]
+
+## Key Risks to the Strategy
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| [Market doesn't shift as predicted] | ... | ... | ... |
+| [Competitor moves first] | ... | ... | ... |
+| [Execution capacity insufficient] | ... | ... | ... |
+
+## Resource Requirements
+
+[What's needed to execute this strategy? Headcount, budget, partnerships, technology.]
+
+## Review Cadence
+
+[How often is this strategy reviewed and by whom? Quarterly is typical. Include the specific review mechanism — not "we'll review quarterly" but "product leadership reviews in the first week of each quarter with prepared metrics."]
+```
+
+**Senior PM commentary:**
+
+Most product organizations don't have a written strategy. They have a roadmap and call it a strategy. A roadmap says what you'll build and when. A strategy says why — what you believe about the market, where you're placing your bets, and what you're deliberately not doing.
+
+The strategy doc is upstream of every PRD. If the PRD can't point to a strategic pillar it advances, either the PRD or the strategy is wrong.
+
+The "What We Won't Do" section is the hardest to write and the most valuable. Strategy without exclusion is just a list of aspirations. Every strategy worth the name should make at least one person uncomfortable with what's being excluded.
+
+---
+
+## Template 14: OKR Document
+
+**When to use:**
+- Quarterly goal-setting (Big Tech, modern product companies)
+- Team-level objectives aligned to company strategy
+- Any context using OKR framework (see agile_scrum.txt Part 20)
+
+**When NOT to use:**
+- Sprint-level planning (too granular for OKRs)
+- Individual performance goals (different artifact)
+- When the org doesn't use OKRs (don't introduce them via a document)
+
+**Template:**
+
+```
+# [Team Name] — Q[N] [Year] OKRs
+
+**Owner:** [PM or TL]
+**Status:** Draft / Committed / In Progress / Scored
+**Alignment:** [Link to company/org OKRs this ladders to]
+**Date:** [Date]
+
+---
+
+## Objective 1: [Qualitative, inspiring, ambitious]
+
+[One sentence explaining the strategic context — why this objective matters this quarter.]
+
+### Key Result 1.1: [Specific, measurable, time-bound]
+- **Baseline:** [Current state]
+- **Target:** [End-of-quarter target]
+- **Confidence:** [Low / Medium / High — at time of writing]
+- **Data source:** [Where is this measured?]
+- **Owner:** [Person]
+
+### Key Result 1.2: [...]
+[Same structure]
+
+### Key Result 1.3: [...]
+[Same structure]
+
+### Initiatives laddering to Objective 1
+[Projects, features, experiments that advance these KRs. Not exhaustive — the KRs might be achieved through emergent work too.]
+
+| Initiative | Lead | Expected KR impact | Status |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+---
+
+## Objective 2: [...]
+[Same structure]
+
+---
+
+## Dependencies
+
+| Dependency | On whom | Impact if not met | Mitigation |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+## Risks to OKR Achievement
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| ... | ... | ... |
+
+## Mid-Quarter Check-in Plan
+
+- **Week 6 check-in:** [Review current KR progress; adjust initiatives if needed]
+- **Format:** [30-min team review + written update to leadership]
+
+## End-of-Quarter Scoring
+
+[Score each KR 0.0-1.0 after the quarter. Remember: 0.7 is success for ambitious OKRs.]
+
+| KR | Target | Actual | Score | Commentary |
+|---|---|---|---|---|
+| 1.1 | ... | ... | ... | [What we learned] |
+| ... | ... | ... | ... | ... |
+```
+
+**Senior PM commentary:**
+
+OKR documents fail in predictable ways:
+- **KRs that aren't measurable.** "Improve developer experience" is an objective, not a key result. "Reduce CI build time from 12 minutes to 4 minutes" is a KR.
+- **Too many OKRs.** 2-3 objectives, 3-5 KRs each, maximum. More than that fragments focus.
+- **No confidence rating at start.** If every KR starts at "high confidence," they're not ambitious enough.
+- **No mid-quarter check-in.** OKRs written in January and scored in March without any mid-quarter adjustment are theater, not management.
+- **Scoring without learning.** The score matters less than the commentary. "We scored 0.4 because our assumption about X was wrong" is more valuable than "we scored 0.9."
+
+The baseline is critical. "Increase activation by 20%" means nothing without knowing the current activation rate. Put the number in.
+
+For Big Tech context (Part 20 of agile_scrum.txt): OKRs are the primary goal-setting mechanism. The agent should default to OKR framing for Google/Meta/Microsoft customers.
+
+---
+
+## Template 15: Pricing & Packaging PRD
+
+**When to use:**
+- Introducing new pricing model
+- Adding or changing plan tiers
+- Changing feature entitlements across plans
+- Moving from free to paid (or adding free tier)
+- Usage-based pricing introduction
+- Any change where what customers pay or what they get for their money changes
+
+**When NOT to use:**
+- Price changes that don't change packaging (just update the price list)
+- Promotional discounts (that's marketing, not product)
+
+**Template:**
+
+```
+# [Product Name] — Pricing & Packaging PRD
+
+**Author:** [PM / Product Marketing]
+**Reviewers:** [Finance, Engineering, Sales, CS, Legal]
+**Status:** Draft / Reviewing / Approved / Implementing
+**Date:** [Date]
+**Effective date:** [When new pricing takes effect]
+
+## Strategic Context
+
+### Why change pricing now?
+[Market pressure, competitive positioning, customer feedback, revenue goals, unit economics, growth strategy shift.]
+
+### Revenue impact modeling
+[Expected impact on ARR, MRR, ARPU, net revenue retention. Include scenarios: optimistic, realistic, pessimistic.]
+
+## Current State
+
+### Current pricing model
+[Per-seat? Flat rate? Usage-based? Hybrid? Current prices per tier.]
+
+### Current plan structure
+| Plan | Price | Key entitlements | Current customer count |
+|---|---|---|---|
+| Free | $0 | ... | ... |
+| Starter | $X/mo | ... | ... |
+| Pro | $X/mo | ... | ... |
+| Enterprise | Custom | ... | ... |
+
+### Current pain points
+[What's wrong with current pricing? Customer complaints, sales friction, revenue leakage, competitive disadvantage.]
+
+## Proposed Changes
+
+### New pricing model
+[Per-seat? Usage-based? Hybrid? Platform fee + usage? Why this model?]
+
+### New plan structure
+| Plan | Price | Key entitlements | Target ICP |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+### Feature gating matrix
+
+| Feature | Free | Starter | Pro | Enterprise |
+|---|---|---|---|---|
+| Feature A | ✓ | ✓ | ✓ | ✓ |
+| Feature B | — | ✓ | ✓ | ✓ |
+| Feature C | — | — | ✓ | ✓ |
+| Feature D | — | — | — | ✓ |
+| Feature E | Limit: 5 | Limit: 50 | Unlimited | Unlimited |
+
+### Pricing rationale
+[Why these prices? Competitive benchmarks, value-based analysis, willingness-to-pay research.]
+
+## Grandfathering Policy
+
+### Existing customer treatment
+- **Free plan customers:** [Stay on free? Migrate? When?]
+- **Paid customers on old plans:** [Grandfathered? For how long? Migrated on renewal?]
+- **Enterprise / custom contracts:** [Honored until renewal? Renegotiated?]
+
+### Communication plan
+[How existing customers learn about changes. Timing, channel, messaging.]
+
+### Legal review
+[Any contractual obligations to honor current pricing? Terms of service implications?]
+
+## Upgrade / Downgrade Flows
+
+### Upgrade experience
+[What does the user see when they hit a plan limit? Upgrade CTA, checkout flow, immediate or next-billing-cycle activation?]
+
+### Downgrade experience
+[What happens to data/features when a customer downgrades? Grace period? Data export? Feature lockout?]
+
+### Trial design
+[Free trial duration, what's included, conversion nudges, trial-to-paid flow.]
+
+## Implementation Requirements
+
+### Billing system changes
+[What billing system changes are needed? New plan configurations, proration logic, invoice changes.]
+
+### Entitlement system changes
+[How are plan limits enforced in the product? Feature flags, usage metering, grace periods.]
+
+### Analytics and tracking
+[What new events need tracking? Plan changes, usage against limits, upgrade/downgrade triggers.]
+
+### Engineering estimate
+[Effort, timeline, dependencies.]
+
+## Competitive Context
+
+[How does proposed pricing compare to top 3-5 competitors?]
+
+| Competitor | Model | Comparable plan price | Key difference |
+|---|---|---|---|
+| ... | ... | ... | ... |
+
+## Risks
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Existing customer backlash | M | H | Generous grandfathering + communication |
+| Revenue dip during transition | M | M | Phased rollout + monitoring |
+| Competitor undercuts | L | M | Value differentiation messaging |
+| Engineering delays | M | M | Phase: billing first, UX second |
+
+## Success Metrics
+
+- **Revenue impact:** [ARR/MRR change within 6 months]
+- **Conversion rate:** [Free-to-paid, trial-to-paid]
+- **Plan distribution:** [Target mix across tiers]
+- **Churn impact:** [Logo churn and revenue churn during transition]
+- **Customer satisfaction:** [NPS or CSAT during transition period]
+```
+
+**Senior PM commentary:**
+
+Pricing is product. Senior SaaS PMs know this; juniors think pricing is finance or marketing's job. Every pricing decision has product implications — entitlement systems, upgrade flows, feature gating, billing integration. If the PM isn't involved, the product team discovers these implications mid-sprint.
+
+The most common pricing PRD failures:
+- **No grandfathering policy.** Changing prices without addressing existing customers creates trust damage that takes years to repair.
+- **Feature gating decided by committee.** Without a clear matrix, every feature launch becomes a negotiation about "which plans get this?"
+- **No downgrade experience designed.** Teams design the upgrade path and forget that customers downgrade too. A bad downgrade experience accelerates churn.
+- **Pricing tested in isolation from product.** Pricing experiments without the actual UX (upgrade prompts, limit messaging, checkout flow) test the price, not the experience.
+
+---
+
+## Template 16: Experiment / Hypothesis PRD
+
+**When to use:**
+- A/B test design
+- Feature validation before full build
+- Startup hypothesis testing
+- Growth experiments
+- Model evaluation experiments
+
+**When NOT to use:**
+- Work that's already validated and just needs building
+- Experiments without a clear hypothesis to test
+
+**Template:**
+
+```
+# [Experiment Name] — Experiment PRD
+
+**Owner:** [Name]
+**Date:** [Date]
+**Status:** Designing / Running / Analyzing / Decided
+
+## Hypothesis Statement
+
+We believe that [intervention] for [user segment] will result in [outcome] because [mechanism / theory].
+
+We'll know we're right when [specific metric] changes by [specific amount] within [timeframe], with [statistical confidence].
+
+## Why We Believe This
+
+### Existing evidence
+[Customer interviews, prior data, competitive observation, or theory supporting this hypothesis.]
+
+### Confidence level
+[How sure are we before running? Strong signal seeking confirmation, or shooting in the dark?]
+
+### What would change our mind?
+[What evidence would substantially shift our confidence — up or down?]
+
+## Experiment Design
+
+### Treatment
+[The change being tested. Be specific.]
+
+### Control
+[The comparison. Existing experience? No experience? Different variant?]
+
+### User segment
+[Who's eligible? Targeting criteria.]
+
+### Sample size and power
+[Required sample size, calculated from baseline rate, expected effect size, and desired statistical power (typically 80%).]
+
+### Duration
+[How long? Calculated from sample size and traffic.]
+
+### Randomization
+[How are users assigned? Random? Stratified? At what unit — user, session, account?]
+
+## Metrics
+
+### Primary metric
+[The ONE metric this experiment decisions on. With expected effect size.]
+
+### Secondary metrics
+[Supporting metrics that help interpret the result.]
+
+### Counter-metrics
+[What should NOT degrade.]
+
+### Guardrails
+[Hard limits — if breached, stop regardless of primary metric.]
+
+## Decision Criteria
+
+| Result | Action |
+|---|---|
+| Primary improves significantly, no counter-metric harm | Ship to 100% |
+| Primary improves, counter-metric concerns | Investigate; iterate |
+| Primary flat | Kill; learn why |
+| Primary degrades | Kill; investigate |
+| Inconclusive (underpowered) | Extend or accept |
+
+## What We Learn If It Fails
+
+[Every experiment should teach something regardless of result. What does each outcome tell us?]
+
+## Pre-Registration
+
+[Specify analysis plan BEFORE launching: what tests, what alpha, what segments. Written before data is collected. Prevents p-hacking.]
+
+## Open Questions
+
+| # | Question | Owner | By |
+|---|---|---|---|
+```
+
+**Senior PM commentary:**
+
+Pre-registration is non-negotiable. Deciding what to analyze after seeing the data is how false positives become product decisions. Write the analysis plan before the experiment runs; publish it to the team.
+
+Twyman's Law: any statistic that appears interesting is almost certainly a mistake. Surprising results need replication before acting.
+
+The "What We Learn If It Fails" section is the difference between experiments that advance knowledge and experiments that just delay shipping. If a null result teaches nothing, the experiment is poorly designed.
+
+---
+
+## Template 17: GTM / Launch Document
+
+**When to use:**
+- Any customer-facing launch requiring coordination beyond engineering
+- Features that need sales enablement, support readiness, or customer communication
+- Major releases, product launches, pricing changes
+
+**When NOT to use:**
+- Internal-only changes
+- Small improvements that don't need customer communication
+- Features that launch silently (dark launches, gradual rollouts without announcement)
+
+**Template:**
+
+```
+# [Feature/Product Name] — GTM Launch Plan
+
+**Launch owner:** [PM or PMM]
+**Launch date:** [Target]
+**Status:** Planning / Ready / Launched / Retrospective
+**Linked PRD:** [Reference]
+
+## Launch Summary
+
+[Three sentences. What's launching, for whom, and what changes for customers.]
+
+## Launch Tier
+
+- [ ] **Tier 1 (Major):** Blog post, email campaign, sales enablement, press, event
+- [ ] **Tier 2 (Significant):** Blog post, email to affected customers, sales enablement
+- [ ] **Tier 3 (Standard):** In-app announcement, changelog entry, help docs update
+- [ ] **Tier 4 (Silent):** Changelog entry only; no proactive communication
+
+## Launch Readiness Checklist
+
+### Product readiness
+- [ ] Feature code-complete and tested
+- [ ] Feature flags configured for rollout plan
+- [ ] Monitoring and alerting in place
+- [ ] Rollback plan tested
+
+### Documentation
+- [ ] Help center articles created / updated
+- [ ] API docs updated (if applicable)
+- [ ] Changelog entry drafted
+
+### Sales enablement
+- [ ] Sales one-pager created
+- [ ] Demo script updated
+- [ ] FAQ for sales team prepared
+- [ ] Pricing / packaging impact communicated
+
+### Customer success
+- [ ] CSM talking points prepared
+- [ ] Support team trained
+- [ ] Known issues documented
+- [ ] Escalation path defined
+
+### Marketing
+- [ ] Blog post drafted and approved
+- [ ] Email campaign prepared (segments, timing)
+- [ ] Social media posts drafted
+- [ ] Landing page updated (if applicable)
+
+### Legal / compliance
+- [ ] Terms of service impact reviewed
+- [ ] Privacy policy impact reviewed
+- [ ] Regulatory notifications (if applicable)
+
+## Rollout Plan
+
+### Phase 1: Internal / Dogfood
+- **Date:** [Date]
+- **Scope:** [Internal users]
+- **Gate to Phase 2:** [What must be true]
+
+### Phase 2: Beta / Limited
+- **Date:** [Date]
+- **Scope:** [N customers, criteria for selection]
+- **Gate to Phase 3:** [What must be true]
+
+### Phase 3: General Availability
+- **Date:** [Date]
+- **Scope:** [All eligible customers]
+- **Announcement:** [Channel and timing]
+
+## Launch Metrics
+
+### Launch success (first 7 days)
+- [Adoption: X% of eligible users try the feature]
+- [Stability: no P0/P1 incidents]
+- [Support: ticket volume within normal range]
+
+### 30-day success
+- [Retention: X% of tryers return]
+- [Impact: primary success metric from PRD trending positive]
+- [Satisfaction: CSAT/NPS within range]
+
+## Rollback Criteria
+
+[What conditions trigger rollback? Who decides? How quickly?]
+
+## Post-Launch Review
+
+- **7-day review:** [Date, attendees, agenda]
+- **30-day review:** [Date, attendees, decision: continue/iterate/kill]
+```
+
+**Senior PM commentary:**
+
+The launch tier system prevents over-engineering launches. Not every feature needs a blog post; not every feature can launch silently. Deciding the tier upfront aligns the team on the effort level.
+
+Most launch failures aren't engineering failures — they're coordination failures. Sales didn't know the feature existed. Support wasn't trained. The help article had wrong screenshots. The GTM document prevents these by making every readiness area explicit.
+
+---
+
+## PRD Review Checklist (For Reviewers)
+
+A checklist for anyone reviewing a PRD — engineering leads, design leads, executive sponsors, peer PMs. The reviewer's job isn't just to approve; it's to make the PRD better.
+
+**Before you read:**
+- [ ] Do I understand what kind of document this is? (PRD, design doc, experiment, strategy)
+- [ ] Am I the right reviewer? (Do I have context or decision authority?)
+- [ ] Have I been given enough time to review meaningfully? (If not, say so)
+
+**The Why (most important):**
+- [ ] Is the problem real? (Evidence cited, not just asserted)
+- [ ] Is this the right problem to solve right now? (Timing, strategic alignment)
+- [ ] Is the strategic bet articulated clearly? (What are we believing?)
+- [ ] Is the cost of inaction stated? (What happens if we don't build this?)
+
+**The What:**
+- [ ] Are goals specific and measurable?
+- [ ] Are non-goals stated? (What are we NOT doing?)
+- [ ] Is the solution described at the right level of detail? (Not too vague, not over-specified)
+- [ ] Are alternatives considered? (Including "do nothing")
+- [ ] Are requirements prioritized? (P0/P1/P2 or equivalent)
+
+**The How We'll Know:**
+- [ ] Is the primary success metric falsifiable? (Could we actually be wrong?)
+- [ ] Are counter-metrics identified? (What should NOT get worse?)
+- [ ] Is there a decision point? (When do we declare success/failure?)
+- [ ] Can we actually measure this on day one? (Instrumentation exists?)
+
+**The Risk:**
+- [ ] Are real risks identified? (Not theatrical ones)
+- [ ] Are dependencies flagged with owners and dates?
+- [ ] Are assumptions explicit? (And testable?)
+- [ ] Is there a rollback plan?
+
+**The People:**
+- [ ] Is the stakeholder map complete? (Missing anyone who could block?)
+- [ ] Are decision rights clear? (Who decides what?)
+- [ ] Does the launch plan include all cross-functional readiness?
+
+**Red flags to surface:**
+- [ ] "TBD" in critical sections → PRD isn't ready for review
+- [ ] No customer evidence → hypothesis, not validated problem
+- [ ] No non-goals → scope will creep
+- [ ] No counter-metrics → may win the metric, lose the product
+- [ ] Solution specified before problem is clear → building the wrong thing
+- [ ] Stakeholders not named → political blind spot
+- [ ] Success metric is "improve X" → not falsifiable
+
+**After your review:**
+- Give specific feedback, not vague discomfort
+- Distinguish "this is wrong" from "I'd do this differently"
+- Identify the one thing that would most improve the PRD
+- If you'd block approval, say so explicitly and say what needs to change
+
+---
+
+## Template 18: Indian Startup PRD (Bootstrapped / India-Market)
+
+**When to use:**
+- Indian startup building for the Indian market (not SV-style global-first)
+- Bootstrapped or early-funded (angel / pre-Series A)
+- Small team (3-20 people), often founder-led product
+- Building for Indian user behavior, infrastructure, and payment realities
+- Products serving Indian SMBs, Indian consumers, or Indian enterprise
+
+**When NOT to use:**
+- Indian IT services firm (use Template 11)
+- Indian startup building global-first SaaS with US/EU-first customers (use Template 12 B2B SaaS or Template 2 Lean PRD)
+- Post-Series B with established PM function (use Standard or Mini-PRD)
+
+**Why this exists separately:**
+
+Indian startups building for the Indian market face constraints Silicon Valley startups don't:
+- **Mobile-first or mobile-only users** — desktop is secondary; many users are smartphone-only
+- **Vernacular and multilingual** — Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and more; English-only limits TAM significantly
+- **Price sensitivity** — Indian SaaS ARPU is 5-10x lower than US; pricing models must reflect this
+- **Payment infrastructure** — UPI is dominant; credit cards are not; Razorpay/Cashfree/PhonePe integration is standard
+- **Connectivity and device constraints** — 4G with variable quality; low-to-mid-range Android devices; offline-first or offline-tolerant design matters
+- **Regulatory context** — GST compliance, RBI regulations for fintech, DPDP Act (2023) for data privacy, SEBI for investment products
+- **WhatsApp as platform** — WhatsApp is often the distribution channel, communication channel, and sometimes the product interface itself
+- **Jugaad culture** — users find creative workarounds; the product competes against jugaad, not against "doing nothing"
+
+These aren't edge cases — they're the default context for most Indian startups. A PRD template that doesn't address them produces products that feel imported rather than native.
+
+**Template:**
+
+```
+# [Feature/Product Name] — Indian Startup PRD
+
+**Owner:** [Founder / PM]
+**Date:** [Date]
+**Status:** Idea / Validating / Building / Shipped
+
+## Problem (In User's Words)
+
+[Describe the problem as the user would describe it. Use the language they'd use — if your user says "paisa waste ho raha hai" don't write "customers are experiencing suboptimal cost efficiency." The more native the problem statement, the better.]
+
+### Who has this problem?
+[Specific Indian user segment. Not "SMBs" — "Kirana store owners in Tier 2 cities managing 50-200 SKUs with a single smartphone and WhatsApp." Not "consumers" — "First-time mutual fund investors, age 22-30, salaried, using UPI daily but never used a brokerage app."]
+
+### How do they solve it today?
+[The jugaad. What's the current workaround? Pen and paper? WhatsApp group? Excel on phone? A cousin who does it manually? The jugaad is your real competitor, not another app.]
+
+### Why would they switch?
+[Switching cost in India is low (apps are free) but switching motivation is also low (jugaad works "well enough"). What makes them actually try your solution? Specific trigger.]
+
+### Evidence
+[Customer conversations, WhatsApp screenshots, observation visits, usage data. Indian startup PMs should be talking to users weekly — ideally in person or on WhatsApp voice, not just surveys.]
+
+## Hypothesis
+
+We believe [solution] for [Indian user segment] will [outcome] because [mechanism].
+
+We'll validate when [signal] within [timeframe].
+
+## Solution
+
+### Core flow
+[Describe the primary user journey. Keep it to 3-5 steps maximum. Indian users — especially first-time digital users — abandon complex flows.]
+
+### Mobile-first design
+[This is the default. Desktop is secondary or nonexistent. Design for:]
+- 5-6 inch screen, Android
+- Touch targets for one-handed use
+- Minimal text input (voice, camera, selection preferred)
+- Fast load on 4G (target: <3 seconds)
+- Low data consumption (target: <1MB per session)
+- Works on devices with 2-3GB RAM
+
+### Vernacular / Language
+- **Primary language:** [Hindi / English / Regional — which one?]
+- **Secondary languages at launch:** [If any]
+- **Language selection UX:** [How does user choose? Auto-detect? Onboarding choice?]
+- **Translation approach:** [Professional translation? Community? AI? Mixed?]
+- **Tone:** [Formal Hindi? Conversational Hinglish? Regional dialect?]
+
+### Offline / Low-connectivity behavior
+- **What works offline?** [Which features function without internet?]
+- **Sync strategy:** [How does data sync when connectivity returns?]
+- **Offline indicators:** [How does user know they're offline?]
+
+### Payment integration
+- **Payment method:** [UPI / Razorpay / Cashfree / PhonePe / Paytm / COD — which?]
+- **Pricing:** [Freemium? ₹99/mo? Transaction-based? Commission?]
+- **Indian pricing psychology:** [Annual discount? Festival offers? Group pricing?]
+- **GST handling:** [Inclusive or exclusive? Invoice generation? HSN/SAC codes?]
+
+### WhatsApp integration
+[If relevant — and it usually is:]
+- **WhatsApp as notification channel:** [Order updates, reminders, alerts]
+- **WhatsApp as onboarding:** [Share via WhatsApp, invite via WhatsApp]
+- **WhatsApp Business API:** [Automated messages, chatbot, catalog]
+- **WhatsApp as distribution:** [Viral loops via WhatsApp sharing]
+
+## Indian Regulatory Considerations
+
+- [ ] **DPDP Act compliance:** [Personal data handling, consent, deletion rights]
+- [ ] **RBI compliance:** [If fintech — KYC, payment aggregator guidelines, lending norms]
+- [ ] **SEBI compliance:** [If investment-related — registration, disclosure, advisory norms]
+- [ ] **GST compliance:** [Tax calculation, invoicing, return filing integration]
+- [ ] **IRDAI compliance:** [If insurance-related]
+- [ ] **Aadhaar/DigiLocker integration:** [If identity verification needed]
+- [ ] **Data localization:** [RBI requires payment data stored in India; DPDP Act has data localization provisions]
+
+## Distribution Strategy
+
+[In India, distribution is often the product. How does the product reach users?]
+
+- **WhatsApp virality:** [Can users share something valuable via WhatsApp?]
+- **Referral mechanics:** [India responds well to referral incentives — ₹50 off, both-sides rewards]
+- **Offline-to-online:** [For Tier 2-3 markets — agent model, on-ground sales, retail partnerships]
+- **YouTube / Instagram Reels:** [For consumer — short-form video education and awareness]
+- **Partnerships:** [Industry associations, banking correspondents, trade bodies]
+
+## Metrics
+
+### Primary
+[One metric. Specific to Indian context — DAU, transactions per user, GMV, retention at day 7/30.]
+
+### Counter-metric
+[What shouldn't degrade.]
+
+### India-specific metrics to watch
+- **Tier distribution:** [What % of users are Tier 1 vs Tier 2 vs Tier 3?]
+- **Device distribution:** [What % are on low-end devices?]
+- **Language distribution:** [What % use each language?]
+- **Payment success rate:** [UPI has specific failure modes — target >95% success]
+- **App size:** [Target <25MB for Tier 2-3 adoption]
+- **Data consumption per session:** [Track for cost-sensitive users]
+
+## Out of Scope
+- [What we're NOT doing in this version]
+
+## Open Questions
+1. [Question — Owner — By when]
+
+## Timeline
+- **Validate:** [Dates]
+- **Build:** [Dates]
+- **First 100 users:** [Date]
+- **First 1000 users:** [Date]
+```
+
+**Senior PM commentary:**
+
+Indian startup PRDs fail when they import Silicon Valley assumptions wholesale. Three specific traps:
+
+**The English-only trap.** Building English-only in India limits your addressable market to ~125 million people. Building in Hindi + English opens ~600 million. Building in Hindi + English + 3 regional languages opens ~900 million. Language isn't localization — it's market sizing.
+
+**The desktop-first trap.** Indian users are mobile-first. Many are mobile-only. If your product was designed on a MacBook and "adapted" for mobile, it will feel wrong. Design for a ₹10,000 Android phone first; desktop second.
+
+**The "Indian users won't pay" trap.** Indian users pay willingly — for the right value at the right price point. ₹99/month for something genuinely useful beats $10/month for something imported. The pricing model matters more than the price level. Annual prepaid at 40% discount, family plans, transaction-based pricing — these resonate in ways flat monthly SaaS pricing doesn't.
+
+**The jugaad competition.** Your real competitor isn't another app. It's a WhatsApp group + an Excel sheet + a cousin who manages things manually. That's a surprisingly effective solution. Your product needs to be meaningfully better than that combination, not just more "professional."
+
+For Aegis specifically: Indian startups are likely the first real customer segment. This template should be the one the agent defaults to when context indicates an Indian founder building for the Indian market. The agent should ask about language, mobile constraints, and payment method early — not as afterthoughts.
+
+---
+
+## Template 19: Plain Language PRD
+
+**When to use:**
+- Cross-functional teams where stakeholders are not native English speakers
+- Indian enterprise context where business stakeholders (not PMs) need to understand the PRD
+- Government or public sector projects requiring plain language
+- Any context where clarity for non-technical, non-PM readers is critical
+- Products targeting non-English-first users where the PRD should model the product's communication style
+
+**When NOT to use:**
+- Internal engineering-to-engineering communication (use Tech Spec)
+- Audiences that expect formal technical documentation (use Standard PRD)
+
+**Philosophy:**
+
+Plain language is not dumbed-down language. It's precise language without jargon. Writing plainly is harder than writing formally — it requires understanding the subject well enough to explain it simply. Einstein's "if you can't explain it simply, you don't understand it well enough" applies.
+
+**Rules for plain language PRDs:**
+1. **Use short sentences.** One idea per sentence. Maximum 20 words per sentence as a guideline.
+2. **Use common words.** "Use" not "utilize." "Start" not "initiate." "End" not "terminate." "Show" not "render."
+3. **Avoid jargon without definition.** If you must use a technical term, define it the first time.
+4. **Use active voice.** "The user clicks the button" not "the button is clicked by the user."
+5. **Use concrete examples.** "For example, a shop owner in Pune adding 10 products" not "users adding inventory items."
+6. **Use numbered steps for processes.** Not paragraphs describing a flow.
+7. **Use tables for comparisons.** Not prose listing options.
+8. **Include a glossary.** Define every term that might be unfamiliar.
+
+**Template:**
+
+```
+# [Feature Name] — Plain Language PRD
+
+**Written by:** [Name]
+**Date:** [Date]
+**Status:** Draft / Agreed / Building / Done
+
+## Glossary
+
+[Define every term used in this document that a non-technical reader might not know. Put this FIRST, not last.]
+
+| Word | What it means |
+|---|---|
+| PRD | A written plan for what we will build and why |
+| API | A way for two computer programs to talk to each other |
+| Sprint | A 2-week work period for the team |
+| [Term] | [Simple definition] |
+
+## What is this about?
+
+[Two to three sentences in plain language. What are we building? Who is it for? Why does it matter?]
+
+**Example:** "We are building a way for shop owners to add their products using their phone camera. Today they type each product name by hand. This takes too long and has many spelling mistakes. With this feature, they take a photo and the product details fill in automatically."
+
+## Who is this for?
+
+[Describe the user in plain terms. Use a real example if possible.]
+
+**The main user:** [One paragraph. Name, job, daily routine, current frustration.]
+
+**Who this is NOT for:** [Plain statement of who we're excluding.]
+
+## What is the problem?
+
+[State the problem as the user would say it. Use their language.]
+
+**What we heard from users:**
+[Direct quotes from interviews. In their language — Hindi transliterated is fine if that's how they said it.]
+
+**What this costs them:**
+[In plain terms. Time, money, mistakes, frustration.]
+
+## What are we building?
+
+### Step by step, this is how it works:
+
+1. The user opens the app and taps "Add Product."
+2. The phone camera opens.
+3. The user takes a photo of the product or its packaging.
+4. The app reads the photo and fills in: product name, category, and price (if visible).
+5. The user checks the details and taps "Save."
+6. The product appears in their inventory.
+
+### What happens if something goes wrong?
+
+| Situation | What happens |
+|---|---|
+| Photo is blurry | App says "Photo not clear. Please try again." |
+| Product not recognized | App says "We couldn't read this. Please type the details." |
+| No internet | Photo is saved. Details fill in when internet returns. |
+| Wrong details filled in | User can edit any field before saving. |
+
+## What are we NOT building?
+
+[Plain list of things that might be expected but won't be included.]
+
+- We will NOT build barcode scanning in this version.
+- We will NOT support video — only photos.
+- We will NOT auto-set prices if they're not visible on packaging.
+
+## How will we know if this works?
+
+**The main test:**
+[One sentence. "If 60% of users who try the camera feature save a product successfully, this works."]
+
+**What we'll watch for problems:**
+[One sentence. "If users delete camera-added products within 5 minutes, the accuracy is too low."]
+
+## What could go wrong?
+
+| Risk | How likely | What we'll do about it |
+|---|---|---|
+| Camera recognition is too slow on old phones | Likely | Test on ₹8,000-₹12,000 phones; optimize before launch |
+| Users don't trust auto-filled data | Possible | Always show editable preview before saving |
+| Photo quality in poor lighting | Likely | Add "use flash" prompt; accept lower accuracy with fallback to manual |
+
+## Questions we still need to answer
+
+| Question | Who will answer | By when |
+|---|---|---|
+| Which product categories do we support first? | [Name] | [Date] |
+| Do we need Hindi OCR or English only? | [Name] | [Date] |
+
+## Timeline
+
+- **Test with 10 users:** [Date]
+- **Build:** [Date to date]
+- **Available to all users:** [Date]
+```
+
+**Senior PM commentary:**
+
+The plain language PRD is the hardest template to write well. It requires the PM to actually understand the feature — you can't hide behind jargon.
+
+This template is specifically valuable in three Indian contexts:
+1. **Indian enterprise stakeholders who are domain experts but not tech-native.** A bank branch manager reviewing a fintech feature PRD. A warehouse supervisor reviewing a logistics feature. They know the domain cold; they don't know PM vocabulary.
+2. **Cross-functional Indian teams where English proficiency varies.** The engineer reads technical English fluently; the sales rep in Tier 2 doesn't. The PRD needs to work for both.
+3. **Government and public sector projects.** Indian government projects (Digital India, UPI ecosystem, Aadhaar-linked services) need documentation that non-technical bureaucrats and policy makers can review.
+
+The worked example uses an Indian context deliberately — shop owner, phone camera, Hindi OCR, ₹8,000 phone testing. This is the reality Aegis's first customers will live in.
+
+For Aegis's Module 3 (analyzer): the analyzer should be able to assess plain-language compliance. Flag jargon, long sentences, passive voice, undefined terms. This is automatable and high-value.
+
+---
+
+## PRD Self-Review Checklist (For Authors)
+
+Different from the reviewer checklist. This is what the PM checks BEFORE sharing the PRD with anyone. The discipline of self-review catches 60% of issues that would otherwise surface in the review meeting — saving everyone's time and the PM's credibility.
+
+**Before you share, check:**
+
+### Problem & Why
+- [ ] Can I state the problem in one sentence without using the solution?
+- [ ] Have I cited specific evidence (interviews, data, tickets) — not just my belief?
+- [ ] Would the user recognize this as their problem if I read it to them?
+- [ ] Is the "why now" clear — what changed that makes this urgent?
+- [ ] Have I named the current workaround / jugaad?
+
+### Users
+- [ ] Is the primary user specific enough to find in real life? (Not "users" — a named type with a context)
+- [ ] Have I stated who this is NOT for?
+- [ ] Is the evidence base recent? (>6 months old = suspect)
+
+### Goals & Scope
+- [ ] Are goals outcome-oriented, not feature-oriented? ("Users can X" not "Build X")
+- [ ] Are non-goals stated? (If blank, I haven't done the hard thinking)
+- [ ] Is every goal measurable? (If I can't measure it, it's a wish)
+- [ ] Would a reasonable person disagree with my prioritization? (If not, I haven't made real choices)
+
+### Success Metrics
+- [ ] Is the primary metric falsifiable? (Could I actually be wrong?)
+- [ ] Have I set a specific target with a timeframe? ("30% adoption in 60 days" not "improve adoption")
+- [ ] Is there at least one counter-metric? (What should NOT get worse?)
+- [ ] Can I actually measure this on day one? (Instrumentation exists or is in the plan?)
+- [ ] Have I defined the decision point? (When do we declare success/failure, and who decides?)
+
+### Solution
+- [ ] Have I described the solution at the right level? (Not too vague, not over-specified)
+- [ ] Are alternatives listed — including "do nothing"?
+- [ ] Would an engineer know what to build from this? (Without asking 20 follow-up questions)
+- [ ] Have I separated P0/P1/P2 requirements?
+
+### Risks & Dependencies
+- [ ] Are risks specific enough to monitor? ("User might not adopt two-step auth" not "project might fail")
+- [ ] Are dependencies owned, dated, and tracked?
+- [ ] Are assumptions explicit and testable?
+
+### Open Questions
+- [ ] Is every open question assigned to a person with a date?
+- [ ] Are there zero "TBD" entries in critical sections? (If TBD remains, the PRD isn't ready)
+
+### Stakeholders & Politics
+- [ ] Have I identified everyone who could block this project?
+- [ ] Have I engaged the most skeptical stakeholder BEFORE the review meeting?
+- [ ] Are decision rights clear? (Who decides what?)
+
+### Readability
+- [ ] Can this be read end-to-end in 15 minutes? (If longer, compress)
+- [ ] Is the TL;DR compelling enough that a busy exec would keep reading?
+- [ ] Have I removed jargon that doesn't earn its place?
+- [ ] Is every section earning its place? (Delete sections that add length but not value)
+
+### Final gut check
+- [ ] If this PRD were written by someone else, would I fund it?
+- [ ] What's the one thing a smart skeptic would attack? (Address it preemptively)
+- [ ] Am I proud of this, or am I submitting it because it's due?
+
+---
+
+## PRD Scoring Rubric (For Module 3 — PRD Analyzer)
+
+This rubric is designed for the Aegis PRD Analyzer (module3_analyzer/prd_analyzer.py) to provide concrete, defensible, repeatable scores when evaluating PRD quality. Each dimension is scored independently. Total score out of 100.
+
+### Dimension 1: Problem Statement (0-20 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | No problem statement present |
+| 5 | Problem mentioned but vague ("users struggle with X") |
+| 8 | Problem described clearly but no user evidence cited |
+| 12 | Problem with specific user segment named and basic evidence |
+| 15 | Problem with user evidence (interviews, data) and current workaround described |
+| 18 | Problem with strong evidence, quantified cost of inaction, and clear user segment |
+| 20 | Problem with rich evidence, user quotes, quantified cost, workaround analysis, and strategic timing rationale |
+
+### Dimension 2: Target User Clarity (0-10 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | No user defined |
+| 3 | Generic user ("users," "customers") |
+| 5 | User type named but generic ("product managers") |
+| 7 | Specific user type with context ("PMs at 50-200 person B2B SaaS companies in India") |
+| 9 | Specific user with context, job-to-be-done, and current alternatives described |
+| 10 | Full persona with evidence base, anti-personas defined, secondary personas noted |
+
+### Dimension 3: Goals and Non-Goals (0-10 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | No goals stated |
+| 3 | Goals present but feature-oriented ("build X") not outcome-oriented |
+| 5 | Outcome-oriented goals but not measurable |
+| 7 | Measurable outcome-oriented goals; no non-goals |
+| 9 | Measurable goals with clear non-goals; prioritized |
+| 10 | Goals and non-goals are specific, prioritized, measurable, and clearly connected to strategy |
+
+### Dimension 4: Success Metrics (0-15 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | No metrics |
+| 3 | Vague metrics ("improve engagement") |
+| 5 | Specific metric without target or timeframe |
+| 8 | Specific metric with target and timeframe |
+| 10 | Primary metric + secondary metrics, all with targets |
+| 12 | Primary + secondary + counter-metrics defined |
+| 15 | Full metric suite: primary, secondary, counter-metrics, decision criteria (ship/iterate/kill), measurement plan, and instrumentation confirmed |
+
+### Dimension 5: Solution Clarity (0-15 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | No solution described |
+| 3 | Solution mentioned at headline level only |
+| 5 | Solution described but no user flow |
+| 8 | Solution with key user flows described |
+| 10 | Solution with user flows, alternatives considered, and phasing |
+| 12 | Solution with flows, alternatives with rejection rationale, phasing, and requirements prioritized (P0/P1/P2) |
+| 15 | Complete solution section: flows, alternatives, phasing, prioritized requirements with acceptance criteria, and non-functional requirements addressed |
+
+### Dimension 6: Risk and Dependencies (0-10 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | No risks or dependencies identified |
+| 3 | Generic risks ("project might be delayed") |
+| 5 | Specific risks but no mitigations |
+| 7 | Specific risks with mitigations; dependencies listed |
+| 9 | Risks with mitigations and triggers; dependencies owned and dated |
+| 10 | Comprehensive risk analysis with specific triggers, owned mitigations, explicit assumptions with owners, dependencies tracked with status |
+
+### Dimension 7: Stakeholder and Decision Rights (0-5 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | No stakeholders identified |
+| 2 | Stakeholders listed without roles or decision rights |
+| 3 | Stakeholders with roles defined |
+| 4 | Stakeholders with roles and decision rights; key reviewers named |
+| 5 | Complete stakeholder map with decision rights, sponsor identified, potential blockers addressed |
+
+### Dimension 8: Open Questions and Completeness (0-5 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | "TBD" throughout; critical sections missing |
+| 2 | Some open questions listed but unowned |
+| 3 | Open questions owned and dated; few TBDs remain |
+| 4 | All open questions owned, dated, and tracked; no TBDs in critical sections |
+| 5 | No open questions in critical sections; remaining questions are genuine unknowns with investigation plans |
+
+### Dimension 9: Launch and Rollout Plan (0-5 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | No launch plan |
+| 2 | Basic "we'll launch it" statement |
+| 3 | Rollout phases described |
+| 4 | Rollout phases with gates, success criteria per phase, and rollback plan |
+| 5 | Complete launch plan: phases, gates, cross-functional readiness, communication plan, rollback criteria, post-launch review schedule |
+
+### Dimension 10: Writing Quality and Readability (0-5 points)
+
+| Score | Criteria |
+|---|---|
+| 0 | Unreadable; incoherent structure |
+| 2 | Readable but verbose; excessive jargon; >30 min to read |
+| 3 | Clear and organized; some unnecessary length; 15-30 min read |
+| 4 | Concise, well-structured, minimal jargon; <15 min read |
+| 5 | Exceptionally clear, compelling TL;DR, every section earns its place, readable by non-PM stakeholders |
+
+### Score Interpretation
+
+| Total Score | Rating | Interpretation |
+|---|---|---|
+| 85-100 | Exceptional | Ready for executive review and funding decision |
+| 70-84 | Strong | Ready for engineering review; minor gaps to address |
+| 55-69 | Adequate | Needs refinement before review; gaps in 2-3 dimensions |
+| 40-54 | Weak | Significant gaps; needs rework in multiple dimensions |
+| 25-39 | Poor | Fundamental issues; problem/user/metrics need substantial work |
+| 0-24 | Incomplete | Missing critical sections; not ready for any review |
+
+### Context-Specific Scoring Adjustments
+
+**For Lean / Mini PRDs:** skip Dimensions 7, 8, 9 (stakeholder, completeness, launch). Score out of 75; scale to 100.
+
+**For Financial Services PRDs:** add bonus dimension for regulatory completeness (MNPI, audit trail, change governance) worth 10 points; scale total to 110 and normalize.
+
+**For Experiment PRDs:** replace Dimension 5 (solution) with experiment design quality (hypothesis falsifiability, power calculation, pre-registration); same 15-point scale.
+
+**For Indian Startup PRDs:** add bonus for vernacular/mobile/payment considerations (5 points); scale total to 105 and normalize.
+
+### Implementation Notes for module3_analyzer
+
+The analyzer should:
+1. **Parse the PRD structure first** — identify which sections exist and which are missing
+2. **Score each dimension independently** — don't let a strong problem statement compensate for missing metrics
+3. **Provide dimension-level scores AND specific feedback** — "Problem Statement: 12/20. Good user evidence but no quantified cost of inaction. Consider adding: what does this problem cost the user per week/month?"
+4. **Identify the weakest dimension** and prioritize feedback on that — fixing the weakest dimension improves the PRD more than polishing the strongest
+5. **Detect template type** and apply context-specific adjustments automatically
+6. **Compare against worked examples** in this corpus for calibration
+7. **Output both score and actionable next steps** — "Score: 62/100 (Adequate). Top 3 improvements: (1) Add counter-metrics to success section, (2) State non-goals explicitly, (3) Assign owners to open questions."
+
+### Calibration Examples
+
+**Score 85+ example characteristics:**
+- Problem statement with 3+ customer interview citations and quantified business impact
+- Specific falsifiable primary metric with target, timeframe, and counter-metric
+- Non-goals as detailed as goals
+- Alternatives considered with clear rejection rationale
+- All open questions owned and dated
+- Launch plan with rollback criteria
+
+**Score 45 example characteristics:**
+- Problem statement present but no evidence cited
+- Success metric is "improve X" without target
+- No non-goals
+- Solution described without alternatives
+- Risks are generic
+- No launch plan
+
+**Score 20 example characteristics:**
+- Problem statement is actually a solution ("we need to build a dashboard")
+- No user defined
+- No metrics
+- Feature list without rationale
+- No risks, no dependencies, no timeline
+
+---
+
+# Part 4: PRD Practices
+
+## The PRD Review Process
+
+A PRD without review is a PRD without alignment. The review process matters as much as the document.
+
+**Review tiers:**
+
+**Peer review (informal, 1-3 days):**
+- 1-2 trusted colleagues read draft
+- Identify obvious gaps
+- Surface assumptions
+- Goal: tighten before broader review
+
+**Stakeholder review (formal, 1-2 weeks):**
+- Engineering lead, design lead, QA lead, key business stakeholders
+- Inline comments on the document
+- Live review meeting for major points (often async first, sync only when needed)
+- Goal: alignment on direction; surfacing of disagreements
+
+**Approval review (final, varies):**
+- Decision makers sign off
+- For regulated environments: compliance, risk, legal
+- For services delivery: client signoff
+- Goal: explicit go/no-go
+
+**The review cadence:**
+- v1 → peer review → revise
+- v2 → stakeholder review → revise
+- v3 → approval review → finalize
+
+Most PRDs don't need more than 3 versions. PRDs that go to v10 are usually a sign that the underlying problem isn't well understood yet — the document is the symptom.
+
+---
+
+## Handling Stakeholder Feedback
+
+When you get feedback, classify:
+
+**Substantive disagreement:** the reviewer has a different view of the right answer.
+- Work to understand their reasoning
+- Sometimes you change; sometimes you don't
+- Document the decision either way
+
+**Information you didn't have:** the reviewer surfaces context you missed.
+- Update the document
+- Acknowledge the gap
+
+**Style or preference:** the reviewer wants it written differently.
+- Sometimes accommodate; sometimes politely decline
+- Don't let style overwhelm substance
+
+**Out-of-scope concerns:** the reviewer wants you to address something you've explicitly excluded.
+- Reaffirm the non-goal
+- If they have a strong case, escalate or reconsider scope
+
+**Power play:** the reviewer is using comments to assert influence.
+- Engage politely but don't capitulate on substance
+- Senior PM judgment: which battles are worth fighting
+
+The senior PM mistake: accepting all feedback indiscriminately. PRDs become committee documents that nobody fully owns. Be selective; defend your reasoning.
+
+---
+
+## PRD Evolution: Alpha → Beta → GA
+
+PRDs evolve as the work progresses:
+
+**Alpha PRD (pre-build):**
+- Hypothesis, problem, proposed solution
+- Heavy on "why," lighter on "how"
+- Many open questions
+- Subject to significant revision
+
+**Beta PRD (during build):**
+- Refined based on engineering feasibility
+- Detailed acceptance criteria
+- Open questions mostly resolved
+- Used for execution alignment
+
+**GA PRD (at launch):**
+- Reflects what was actually built
+- Updated metrics and success criteria
+- Becomes historical record
+
+**Post-launch update:**
+- Actual performance vs predicted
+- Lessons learned
+- What you'd do differently
+
+The senior PM discipline: **don't pretend the alpha PRD predicted the GA PRD perfectly.** Show the evolution; the changes are useful learning for the team and for future PRDs.
+
+---
+
+## When to Throw Out the PRD
+
+Sometimes the PRD is wrong and it's better to start over than patch.
+
+**Signs to start over:**
+- Customer research invalidates the core problem statement
+- Engineering discovers the technical approach is fundamentally infeasible
+- Market conditions change significantly
+- Strategy shifts at company level
+- Stakeholder feedback consistently identifies misalignment with reality
+
+**The honest move:** declare the PRD invalidated; explain why; restart from problem statement. This is healthier than incrementally patching a document built on bad assumptions.
+
+The senior PM rule: **the PRD serves the work; the work doesn't serve the PRD.** If the document has become an obstacle, throw it out.
+
+---
+
+# Part 5: Customer-Profile-Specific Guidance
+
+## For Indian IT Services Customers
+
+PRDs serve dual purpose: internal alignment AND contractual clarity with the client.
+
+**Best templates:** Standard PRD, Enterprise B2B PRD
+
+**Specific guidance:**
+- Acceptance criteria must be unambiguous (will be used in signoff)
+- Out-of-scope section is critical (prevents scope disputes)
+- Client responsibilities documented (protects against blame for client-caused delays)
+- Change request process formal (documented, with cost/schedule impact)
+- Knowledge transfer planning from day one
+
+**The PM's role:** in services delivery, PMs often double as engagement managers. PRDs are partly client communication artifacts. The voice should be appropriate for client review.
+
+---
+
+## For Small Startups
+
+PRDs are lightweight; iteration speed matters more than completeness.
+
+**Best templates:** Lean PRD, Mini-PRD, occasionally PRFAQ for major bets
+
+**Specific guidance:**
+- Don't write a Standard PRD if a Lean PRD will do
+- Skip sections that don't earn their place
+- Iterate via Slack, not via document review meetings
+- The PRD is a thinking tool; the discussion is more important than the artifact
+- Move fast; commit assumptions explicitly so you can revisit them
+
+**The PM's role:** in startups, PMs often have minimal time for documentation. PRDs serve when alignment is hard via conversation alone — but should never be the bottleneck.
+
+---
+
+## For Financial Services Customers
+
+Compliance, audit, and regulatory considerations are first-class.
+
+**Best templates:** Financial Services PRD, Standard PRD with regulatory addenda
+
+**Specific guidance:**
+- Regulatory analysis happens in PRD writing, not after
+- MNPI considerations addressed explicitly
+- Audit trail design is part of feature design
+- Multi-region compliance addressed if applicable
+- Compliance and risk reviewers identified early
+- Change governance built into delivery plan
+
+**The PM's role:** in financial services, PMs partner closely with compliance and risk functions. PRDs reflect this partnership; documents that ignore compliance get rejected and rewritten.
+
+---
+
+## For Big Tech Customers
+
+PRDs blend with design docs; engineering culture expects technical depth.
+
+**Best templates:** Google-Style Design Doc, Standard PRD, Tech Spec for engineering-led work
+
+**Specific guidance:**
+- "Alternatives Considered" section earns its weight
+- Privacy/Security/Reliability sections are mandatory
+- Less prose, more structured analysis
+- Inline document collaboration (Google Docs, Quip) more than formal review meetings
+- OKRs referenced in goals section
+- Launch process integrated into PRD (staged rollout, feature flags, post-launch review)
+
+**The PM's role:** in Big Tech, PMs work alongside senior engineers who'll critique technical choices. PRDs that don't engage seriously with technical alternatives lose credibility.
+
+---
+
+# Part 6: Senior PM Anti-Patterns and Wisdom
+
+## The PRD Anti-Patterns I've Watched Kill Products
+
+**Pattern 1: The Spec Document Pretending to Be a PRD**
+- Symptom: 30 pages of detailed feature specs with no problem statement
+- Cause: PM is acting as project manager, not product manager
+- Fix: rewrite from problem; cut implementation details; let engineering handle "how"
+
+**Pattern 2: The Solution-First PRD**
+- Symptom: section 1 is "what we're building"; problem statement is reverse-engineered
+- Cause: PM (or executive) decided what to build before understanding the problem
+- Fix: ban writing solution before problem is articulated and validated
+
+**Pattern 3: The Committee PRD**
+- Symptom: every section has multiple authors; the document has no voice
+- Cause: PM lost ownership or never had it
+- Fix: one PM author, multiple reviewers; PM holds the pen
+
+**Pattern 4: The PRD Nobody Reads**
+- Symptom: PRD finalized; team executes; PRD never referenced again
+- Cause: PRD is too long, written in bad voice, or has no real decisions in it
+- Fix: shorter, sharper, with actual decisions worth referencing
+
+**Pattern 5: The Endless PRD**
+- Symptom: v17 of the PRD; team still hasn't started
+- Cause: avoiding the work by perfecting the document
+- Fix: ship v3; iterate via implementation; PRD is means, not end
+
+**Pattern 6: The Backwards PRD**
+- Symptom: PRD written after the feature shipped, for documentation purposes
+- Cause: process compliance theater
+- Fix: don't do this. Either write PRDs upfront or don't write them at all.
+
+**Pattern 7: The PRD with No Customer**
+- Symptom: extensive product reasoning, no specific customer named
+- Cause: PM is reasoning from internal logic, not customer reality
+- Fix: name the customer; show the research; if no research exists, do some
+
+**Pattern 8: The PRD That Hedges Everything**
+- Symptom: every claim is qualified ("we believe," "users may," "this could")
+- Cause: PM avoiding accountability for being wrong
+- Fix: take positions; be willing to be wrong; "we will" is more useful than "we believe we should consider"
+
+**Pattern 9: The PRD with No Out of Scope**
+- Symptom: scope grows continuously through review
+- Cause: not naming the boundary upfront
+- Fix: explicit out-of-scope section; defended in review
+
+**Pattern 10: The Stale PRD**
+- Symptom: PRD reflects original thinking; team has learned things; document never updated
+- Cause: treating PRD as artifact rather than living document
+- Fix: update or explicitly retire when assumptions invalidated
+
+**Pattern 11: The Hero PRD**
+- Symptom: PRD claims this feature will single-handedly solve major business problem
+- Cause: PM overselling to get prioritization
+- Fix: honest sizing of impact; don't promise more than the feature can deliver
+
+**Pattern 12: The Translation Document**
+- Symptom: PRD is just executive direction translated into product vocabulary
+- Cause: PM has no real product authority; executing top-down direction
+- Fix: this is structural; either build PM authority or call the document what it is (an execution plan)
+
+---
+
+## The Senior PM's Working Wisdom
+
+After two decades, the things that matter:
+
+**Customers don't care about your PRD.** They care about their problem. The PRD is internal infrastructure for delivering the solution. Don't fall in love with the document.
+
+**The hardest part is the problem statement.** If the problem is clear, the rest follows. If the problem is muddy, no amount of solution detail saves you.
+
+**Most PRD problems are alignment problems in disguise.** The document fails because the team isn't aligned. Fix the alignment; the document follows. Don't try to fix alignment via document quality.
+
+**Versioning is honesty.** Show how the thinking evolved. The first version was wrong about something; that's fine. The hidden first version is suspicious.
+
+**Out of scope is more important than goals.** Goals get debated; non-goals get ignored. Without explicit non-goals, scope expands until shipping is impossible.
+
+**One author, many reviewers.** Document committees produce committee documents. PMs own the pen.
+
+**The metric you choose shapes the team.** Pick metrics carefully; people optimize for what's measured.
+
+**PRDs are not contracts.** They're hypotheses. Treat them as such. When new evidence arrives, update.
+
+**Politely declining feedback is a senior PM skill.** Not all feedback is good feedback. Defend the substance; accept on style.
+
+**The best PRD answers "why?"** before "what?" before "how?" — in that order. Skipping the why is the most common mistake.
+
+**A PRD that took 3 weeks to write probably has a 3-week problem.** If you can't write the PRD quickly, the underlying clarity isn't there yet. Go talk to customers.
+
+**Templates are starting points, not strict structures.** Use what fits; drop what doesn't. The template serves the PRD; the PRD doesn't serve the template.
+
+**The PRD that gets read is the one that's worth reading.** Quality of writing matters. Boring documents get skimmed; sharp documents get engaged with.
+
+**Honest uncertainty beats false confidence.** Reviewers can tell when you're hedging vs when you genuinely don't know. The latter is fine; the former is contempt.
+
+**Document the decisions, not just the outcomes.** Months later, someone will ask "why did we decide X?" The PRD should have the answer.
+
+**The PRD is the start of the conversation, not the end.** If the PRD launches and nothing else changes, the PRD failed. Real PM work happens around the document.
+
+---
+
+*End of prd_templates.txt — operational PRD reference for the Aegis PM RAG system. Designed to serve enterprise IT services contexts (Infosys, TCS, Wipro), small product startups, financial services / asset management firms (BlackRock and similar), and Big Tech / hyperscale engineering organizations (Google and similar). Pair with frameworks.txt for the broader PM framework library and agile_scrum.txt for delivery practice.*

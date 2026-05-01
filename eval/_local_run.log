@@ -1,0 +1,75 @@
+📋 Eval set: 50 fixtures
+⚙️  Mode: LLM analysis (openai/llama3.1:8b)
+
+🔍 Scoring 50 fixtures...
+  [ 1/50] ✓ A01_incomplete_stub.v0                   score= 17 expected=0-24
+  [ 2/50] ✓ A01_incomplete_stub.v1                   score= 13 expected=0-24
+  [ 3/50] ✓ A01_incomplete_stub.v2                   score= 18 expected=0-24
+  [ 4/50] ✓ A01_incomplete_stub.v3                   score= 17 expected=0-24
+  [ 5/50] ✓ A01_incomplete_stub.v4                   score= 13 expected=0-24
+  [ 6/50] ✓ A02_poor_vague_throughout.v0             score= 23 expected=25-39
+  [ 7/50] ✓ A02_poor_vague_throughout.v1             score= 22 expected=25-39
+  [ 8/50] ✓ A02_poor_vague_throughout.v2             score= 22 expected=25-39
+  [ 9/50] ✗ A02_poor_vague_throughout.v3             score= 18 expected=25-39
+  [10/50] ✓ A02_poor_vague_throughout.v4             score= 22 expected=25-39
+  [11/50] ✓ A03_weak_basic_structure.v0              score= 59 expected=40-54
+  [12/50] ✓ A03_weak_basic_structure.v1              score= 51 expected=40-54
+  [13/50] ✓ A03_weak_basic_structure.v2              score= 57 expected=40-54
+  [14/50] ✗ A03_weak_basic_structure.v3              score= 62 expected=40-54
+  [15/50] ✓ A03_weak_basic_structure.v4              score= 57 expected=40-54
+  [16/50] ✗ A04_adequate_most_sections.v0            score= 82 expected=55-69
+  [17/50] ✗ A04_adequate_most_sections.v1            score= 78 expected=55-69
+  [18/50] ✗ A04_adequate_most_sections.v2            score= 82 expected=55-69
+  [19/50] ✗ A04_adequate_most_sections.v3            score= 82 expected=55-69
+  [20/50] ✗ A04_adequate_most_sections.v4            score= 82 expected=55-69
+  [21/50] ✓ A05_strong_evidence_backed.v0            score= 85 expected=70-84
+  [22/50] ✓ A05_strong_evidence_backed.v1            score= 88 expected=70-84
+  [23/50] ✓ A05_strong_evidence_backed.v2            score= 84 expected=70-84
+  [24/50] ✓ A05_strong_evidence_backed.v3            score= 85 expected=70-84
+  [25/50] ✓ A05_strong_evidence_backed.v4            score= 85 expected=70-84
+  [26/50] ✓ A06_exceptional_executive_ready.v0       score= 89 expected=85-100
+  [27/50] ✓ A06_exceptional_executive_ready.v1       score= 88 expected=85-100
+  [28/50] ✓ A06_exceptional_executive_ready.v2       score= 90 expected=85-100
+  [29/50] ✓ A06_exceptional_executive_ready.v3       score= 92 expected=85-100
+  [30/50] ✓ A06_exceptional_executive_ready.v4       score= 89 expected=85-100
+  [31/50] ✓ A07_finserv_mnpi_aware.v0                score= 86 expected=70-84
+  [32/50] ✓ A07_finserv_mnpi_aware.v1                score= 86 expected=70-84
+  [33/50] ✓ A07_finserv_mnpi_aware.v2                score= 84 expected=70-84
+  [34/50] ✓ A07_finserv_mnpi_aware.v3                score= 79 expected=70-84
+  [35/50] ✓ A07_finserv_mnpi_aware.v4                score= 86 expected=70-84
+  [36/50] ✗ A08_it_services_engagement.v0            score= 45 expected=55-74
+  [37/50] ✓ A08_it_services_engagement.v1            score= 58 expected=55-74
+  [38/50] ✓ A08_it_services_engagement.v2            score= 54 expected=55-74
+  [39/50] ✓ A08_it_services_engagement.v3            score= 50 expected=55-74
+  [40/50] ✓ A08_it_services_engagement.v4            score= 59 expected=55-74
+  [41/50] ✓ A09_startup_lean_one_pager.v0            score= 68 expected=50-70
+  [42/50] ✓ A09_startup_lean_one_pager.v1            score= 64 expected=50-70
+  [43/50] ✓ A09_startup_lean_one_pager.v2            score= 66 expected=50-70
+  [44/50] ✓ A09_startup_lean_one_pager.v3            score= 71 expected=50-70
+  [45/50] ✓ A09_startup_lean_one_pager.v4            score= 64 expected=50-70
+  [46/50] ✓ A10_feature_list_disguised.v0            score= 17 expected=20-40
+  [47/50] ✓ A10_feature_list_disguised.v1            score= 17 expected=20-40
+  [48/50] ✓ A10_feature_list_disguised.v2            score= 18 expected=20-40
+  [49/50] ✓ A10_feature_list_disguised.v3            score= 19 expected=20-40
+  [50/50] ✓ A10_feature_list_disguised.v4            score= 17 expected=20-40
+
+============================================================
+EVAL SUMMARY
+============================================================
+Total: 50  |  band_ok: 42  (84%)
+Duration: 20954.6s
+
+By band:
+  incomplete       5/5   (100%)  mean_score=15.6
+  poor             9/10  (90%)  mean_score=19.5
+  weak             4/5   (80%)  mean_score=57.2
+  adequate         9/15  (60%)  mean_score=67
+  strong          10/10  (100%)  mean_score=84.8
+  exceptional      5/5   (100%)  mean_score=89.6
+
+Dimension calibration:
+  must_flag correct: 68  missed: 12
+  must_pass correct: 70  missed: 0
+  profile detection misses: 0
+
+💾 Wrote: eval/results_local.json

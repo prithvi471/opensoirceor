@@ -1,0 +1,1406 @@
+{
+  "ran_at": "2026-04-29T09:46:38.104446Z",
+  "duration_s": 0.2,
+  "mode": "rules_only",
+  "provider": "rules_only",
+  "model": "regex+heuristics_v1",
+  "summary": {
+    "total": 50,
+    "band_ok": 41,
+    "profile_ok": 50,
+    "dim_flag_correct": 61,
+    "dim_flag_missed": 19,
+    "dim_pass_correct": 65,
+    "dim_pass_missed": 5,
+    "profile_misses": 0,
+    "by_band": {
+      "incomplete": {
+        "total": 5,
+        "band_ok": 5,
+        "scores": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pass_rate": 1.0,
+        "mean_score": 1
+      },
+      "poor": {
+        "total": 10,
+        "band_ok": 8,
+        "scores": [
+          27,
+          27,
+          27,
+          27,
+          27,
+          15,
+          9,
+          15,
+          3,
+          15
+        ],
+        "pass_rate": 0.8,
+        "mean_score": 19.2
+      },
+      "weak": {
+        "total": 5,
+        "band_ok": 4,
+        "scores": [
+          61,
+          54,
+          55,
+          55,
+          54
+        ],
+        "pass_rate": 0.8,
+        "mean_score": 55.8
+      },
+      "adequate": {
+        "total": 15,
+        "band_ok": 13,
+        "scores": [
+          80,
+          69,
+          74,
+          69,
+          69,
+          58,
+          53,
+          40,
+          53,
+          52,
+          75,
+          72,
+          75,
+          75,
+          71
+        ],
+        "pass_rate": 0.87,
+        "mean_score": 65.7
+      },
+      "strong": {
+        "total": 10,
+        "band_ok": 6,
+        "scores": [
+          96,
+          96,
+          96,
+          91,
+          79,
+          77,
+          77,
+          77,
+          72,
+          71
+        ],
+        "pass_rate": 0.6,
+        "mean_score": 83.2
+      },
+      "exceptional": {
+        "total": 5,
+        "band_ok": 5,
+        "scores": [
+          98,
+          98,
+          87,
+          93,
+          92
+        ],
+        "pass_rate": 1.0,
+        "mean_score": 93.6
+      }
+    },
+    "band_pass_rate": 0.82
+  },
+  "reproducibility": null,
+  "results": [
+    {
+      "fixture_id": "A01_incomplete_stub.v0",
+      "anchor_id": "A01_incomplete_stub",
+      "variant": 0,
+      "expected_band": "incomplete",
+      "expected_min": 0,
+      "expected_max": 24,
+      "score": 1,
+      "band_actual": "incomplete",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "risk_dependencies"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A01_incomplete_stub.v1",
+      "anchor_id": "A01_incomplete_stub",
+      "variant": 1,
+      "expected_band": "incomplete",
+      "expected_min": 0,
+      "expected_max": 24,
+      "score": 1,
+      "band_actual": "incomplete",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "risk_dependencies"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A01_incomplete_stub.v2",
+      "anchor_id": "A01_incomplete_stub",
+      "variant": 2,
+      "expected_band": "incomplete",
+      "expected_min": 0,
+      "expected_max": 24,
+      "score": 1,
+      "band_actual": "incomplete",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "risk_dependencies"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A01_incomplete_stub.v3",
+      "anchor_id": "A01_incomplete_stub",
+      "variant": 3,
+      "expected_band": "incomplete",
+      "expected_min": 0,
+      "expected_max": 24,
+      "score": 1,
+      "band_actual": "incomplete",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "risk_dependencies"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A01_incomplete_stub.v4",
+      "anchor_id": "A01_incomplete_stub",
+      "variant": 4,
+      "expected_band": "incomplete",
+      "expected_min": 0,
+      "expected_max": 24,
+      "score": 1,
+      "band_actual": "incomplete",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "risk_dependencies"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A02_poor_vague_throughout.v0",
+      "anchor_id": "A02_poor_vague_throughout",
+      "variant": 0,
+      "expected_band": "poor",
+      "expected_min": 25,
+      "expected_max": 39,
+      "score": 27,
+      "band_actual": "poor",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A02_poor_vague_throughout.v1",
+      "anchor_id": "A02_poor_vague_throughout",
+      "variant": 1,
+      "expected_band": "poor",
+      "expected_min": 25,
+      "expected_max": 39,
+      "score": 27,
+      "band_actual": "poor",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [
+        "problem_statement",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A02_poor_vague_throughout.v2",
+      "anchor_id": "A02_poor_vague_throughout",
+      "variant": 2,
+      "expected_band": "poor",
+      "expected_min": 25,
+      "expected_max": 39,
+      "score": 27,
+      "band_actual": "poor",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A02_poor_vague_throughout.v3",
+      "anchor_id": "A02_poor_vague_throughout",
+      "variant": 3,
+      "expected_band": "poor",
+      "expected_min": 25,
+      "expected_max": 39,
+      "score": 27,
+      "band_actual": "poor",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A02_poor_vague_throughout.v4",
+      "anchor_id": "A02_poor_vague_throughout",
+      "variant": 4,
+      "expected_band": "poor",
+      "expected_min": 25,
+      "expected_max": 39,
+      "score": 27,
+      "band_actual": "poor",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A03_weak_basic_structure.v0",
+      "anchor_id": "A03_weak_basic_structure",
+      "variant": 0,
+      "expected_band": "weak",
+      "expected_min": 40,
+      "expected_max": 54,
+      "score": 61,
+      "band_actual": "adequate",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "launch_plan"
+      ],
+      "flagged_missed": [
+        [
+          "success_metrics",
+          73.3
+        ],
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A03_weak_basic_structure.v1",
+      "anchor_id": "A03_weak_basic_structure",
+      "variant": 1,
+      "expected_band": "weak",
+      "expected_min": 40,
+      "expected_max": 54,
+      "score": 54,
+      "band_actual": "weak",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "launch_plan"
+      ],
+      "flagged_missed": [
+        [
+          "success_metrics",
+          73.3
+        ],
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A03_weak_basic_structure.v2",
+      "anchor_id": "A03_weak_basic_structure",
+      "variant": 2,
+      "expected_band": "weak",
+      "expected_min": 40,
+      "expected_max": 54,
+      "score": 55,
+      "band_actual": "adequate",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [
+        "risk_dependencies",
+        "launch_plan"
+      ],
+      "flagged_missed": [
+        [
+          "success_metrics",
+          73.3
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A03_weak_basic_structure.v3",
+      "anchor_id": "A03_weak_basic_structure",
+      "variant": 3,
+      "expected_band": "weak",
+      "expected_min": 40,
+      "expected_max": 54,
+      "score": 55,
+      "band_actual": "adequate",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "risk_dependencies",
+        "launch_plan"
+      ],
+      "flagged_missed": [
+        [
+          "success_metrics",
+          73.3
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A03_weak_basic_structure.v4",
+      "anchor_id": "A03_weak_basic_structure",
+      "variant": 4,
+      "expected_band": "weak",
+      "expected_min": 40,
+      "expected_max": 54,
+      "score": 54,
+      "band_actual": "weak",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "launch_plan"
+      ],
+      "flagged_missed": [
+        [
+          "success_metrics",
+          73.3
+        ],
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A04_adequate_most_sections.v0",
+      "anchor_id": "A04_adequate_most_sections",
+      "variant": 0,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 69,
+      "score": 80,
+      "band_actual": "strong",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A04_adequate_most_sections.v1",
+      "anchor_id": "A04_adequate_most_sections",
+      "variant": 1,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 69,
+      "score": 69,
+      "band_actual": "adequate",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [
+        "risk_dependencies"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A04_adequate_most_sections.v2",
+      "anchor_id": "A04_adequate_most_sections",
+      "variant": 2,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 69,
+      "score": 74,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A04_adequate_most_sections.v3",
+      "anchor_id": "A04_adequate_most_sections",
+      "variant": 3,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 69,
+      "score": 69,
+      "band_actual": "adequate",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [
+        "risk_dependencies"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A04_adequate_most_sections.v4",
+      "anchor_id": "A04_adequate_most_sections",
+      "variant": 4,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 69,
+      "score": 69,
+      "band_actual": "adequate",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [
+        "risk_dependencies"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A05_strong_evidence_backed.v0",
+      "anchor_id": "A05_strong_evidence_backed",
+      "variant": 0,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 96,
+      "band_actual": "exceptional",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A05_strong_evidence_backed.v1",
+      "anchor_id": "A05_strong_evidence_backed",
+      "variant": 1,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 96,
+      "band_actual": "exceptional",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A05_strong_evidence_backed.v2",
+      "anchor_id": "A05_strong_evidence_backed",
+      "variant": 2,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 96,
+      "band_actual": "exceptional",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A05_strong_evidence_backed.v3",
+      "anchor_id": "A05_strong_evidence_backed",
+      "variant": 3,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 91,
+      "band_actual": "exceptional",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A05_strong_evidence_backed.v4",
+      "anchor_id": "A05_strong_evidence_backed",
+      "variant": 4,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 79,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics"
+      ],
+      "passed_missed": [
+        [
+          "solution_clarity",
+          60.0
+        ]
+      ],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A06_exceptional_executive_ready.v0",
+      "anchor_id": "A06_exceptional_executive_ready",
+      "variant": 0,
+      "expected_band": "exceptional",
+      "expected_min": 85,
+      "expected_max": 100,
+      "score": 98,
+      "band_actual": "exceptional",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "risk_dependencies",
+        "launch_plan"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A06_exceptional_executive_ready.v1",
+      "anchor_id": "A06_exceptional_executive_ready",
+      "variant": 1,
+      "expected_band": "exceptional",
+      "expected_min": 85,
+      "expected_max": 100,
+      "score": 98,
+      "band_actual": "exceptional",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "risk_dependencies",
+        "launch_plan"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A06_exceptional_executive_ready.v2",
+      "anchor_id": "A06_exceptional_executive_ready",
+      "variant": 2,
+      "expected_band": "exceptional",
+      "expected_min": 85,
+      "expected_max": 100,
+      "score": 87,
+      "band_actual": "exceptional",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "launch_plan"
+      ],
+      "passed_missed": [
+        [
+          "solution_clarity",
+          60.0
+        ],
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A06_exceptional_executive_ready.v3",
+      "anchor_id": "A06_exceptional_executive_ready",
+      "variant": 3,
+      "expected_band": "exceptional",
+      "expected_min": 85,
+      "expected_max": 100,
+      "score": 93,
+      "band_actual": "exceptional",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "launch_plan"
+      ],
+      "passed_missed": [
+        [
+          "risk_dependencies",
+          50.0
+        ]
+      ],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A06_exceptional_executive_ready.v4",
+      "anchor_id": "A06_exceptional_executive_ready",
+      "variant": 4,
+      "expected_band": "exceptional",
+      "expected_min": 85,
+      "expected_max": 100,
+      "score": 92,
+      "band_actual": "exceptional",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics",
+        "solution_clarity",
+        "risk_dependencies",
+        "launch_plan"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A07_finserv_mnpi_aware.v0",
+      "anchor_id": "A07_finserv_mnpi_aware",
+      "variant": 0,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 77,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "financial_services",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "risk_dependencies",
+        "stakeholders"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A07_finserv_mnpi_aware.v1",
+      "anchor_id": "A07_finserv_mnpi_aware",
+      "variant": 1,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 77,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "financial_services",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "risk_dependencies",
+        "stakeholders"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A07_finserv_mnpi_aware.v2",
+      "anchor_id": "A07_finserv_mnpi_aware",
+      "variant": 2,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 77,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "financial_services",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "risk_dependencies",
+        "stakeholders"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A07_finserv_mnpi_aware.v3",
+      "anchor_id": "A07_finserv_mnpi_aware",
+      "variant": 3,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 72,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "financial_services",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "stakeholders"
+      ],
+      "passed_missed": [
+        [
+          "risk_dependencies",
+          30.0
+        ]
+      ],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A07_finserv_mnpi_aware.v4",
+      "anchor_id": "A07_finserv_mnpi_aware",
+      "variant": 4,
+      "expected_band": "strong",
+      "expected_min": 70,
+      "expected_max": 84,
+      "score": 71,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "financial_services",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [
+        "risk_dependencies",
+        "stakeholders"
+      ],
+      "passed_missed": [],
+      "duration_s": 0.01,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A08_it_services_engagement.v0",
+      "anchor_id": "A08_it_services_engagement",
+      "variant": 0,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 74,
+      "score": 58,
+      "band_actual": "adequate",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "it_services",
+      "actual_profile": "it_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A08_it_services_engagement.v1",
+      "anchor_id": "A08_it_services_engagement",
+      "variant": 1,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 74,
+      "score": 53,
+      "band_actual": "weak",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "it_services",
+      "actual_profile": "it_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A08_it_services_engagement.v2",
+      "anchor_id": "A08_it_services_engagement",
+      "variant": 2,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 74,
+      "score": 40,
+      "band_actual": "weak",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "it_services",
+      "actual_profile": "it_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A08_it_services_engagement.v3",
+      "anchor_id": "A08_it_services_engagement",
+      "variant": 3,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 74,
+      "score": 53,
+      "band_actual": "weak",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "it_services",
+      "actual_profile": "it_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A08_it_services_engagement.v4",
+      "anchor_id": "A08_it_services_engagement",
+      "variant": 4,
+      "expected_band": "adequate",
+      "expected_min": 55,
+      "expected_max": 74,
+      "score": 52,
+      "band_actual": "weak",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "it_services",
+      "actual_profile": "it_services",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A09_startup_lean_one_pager.v0",
+      "anchor_id": "A09_startup_lean_one_pager",
+      "variant": 0,
+      "expected_band": "adequate",
+      "expected_min": 50,
+      "expected_max": 70,
+      "score": 75,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "startup",
+      "actual_profile": "startup",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A09_startup_lean_one_pager.v1",
+      "anchor_id": "A09_startup_lean_one_pager",
+      "variant": 1,
+      "expected_band": "adequate",
+      "expected_min": 50,
+      "expected_max": 70,
+      "score": 72,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "startup",
+      "actual_profile": "startup",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A09_startup_lean_one_pager.v2",
+      "anchor_id": "A09_startup_lean_one_pager",
+      "variant": 2,
+      "expected_band": "adequate",
+      "expected_min": 50,
+      "expected_max": 70,
+      "score": 75,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "startup",
+      "actual_profile": "startup",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A09_startup_lean_one_pager.v3",
+      "anchor_id": "A09_startup_lean_one_pager",
+      "variant": 3,
+      "expected_band": "adequate",
+      "expected_min": 50,
+      "expected_max": 70,
+      "score": 75,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "startup",
+      "actual_profile": "startup",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A09_startup_lean_one_pager.v4",
+      "anchor_id": "A09_startup_lean_one_pager",
+      "variant": 4,
+      "expected_band": "adequate",
+      "expected_min": 50,
+      "expected_max": 70,
+      "score": 71,
+      "band_actual": "strong",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "startup",
+      "actual_profile": "startup",
+      "flagged_correctly": [],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A10_feature_list_disguised.v0",
+      "anchor_id": "A10_feature_list_disguised",
+      "variant": 0,
+      "expected_band": "poor",
+      "expected_min": 20,
+      "expected_max": 40,
+      "score": 15,
+      "band_actual": "incomplete",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "goals_nongoals",
+          60.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A10_feature_list_disguised.v1",
+      "anchor_id": "A10_feature_list_disguised",
+      "variant": 1,
+      "expected_band": "poor",
+      "expected_min": 20,
+      "expected_max": 40,
+      "score": 9,
+      "band_actual": "incomplete",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "goals_nongoals",
+          60.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A10_feature_list_disguised.v2",
+      "anchor_id": "A10_feature_list_disguised",
+      "variant": 2,
+      "expected_band": "poor",
+      "expected_min": 20,
+      "expected_max": 40,
+      "score": 15,
+      "band_actual": "incomplete",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "goals_nongoals",
+          60.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A10_feature_list_disguised.v3",
+      "anchor_id": "A10_feature_list_disguised",
+      "variant": 3,
+      "expected_band": "poor",
+      "expected_min": 20,
+      "expected_max": 40,
+      "score": 3,
+      "band_actual": "incomplete",
+      "band_ok": false,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": "financial_services",
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "goals_nongoals",
+        "success_metrics"
+      ],
+      "flagged_missed": [],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    },
+    {
+      "fixture_id": "A10_feature_list_disguised.v4",
+      "anchor_id": "A10_feature_list_disguised",
+      "variant": 4,
+      "expected_band": "poor",
+      "expected_min": 20,
+      "expected_max": 40,
+      "score": 15,
+      "band_actual": "incomplete",
+      "band_ok": true,
+      "profile_ok": true,
+      "expected_profile": "",
+      "actual_profile": null,
+      "flagged_correctly": [
+        "problem_statement",
+        "target_user",
+        "success_metrics"
+      ],
+      "flagged_missed": [
+        [
+          "goals_nongoals",
+          60.0
+        ]
+      ],
+      "passed_correctly": [],
+      "passed_missed": [],
+      "duration_s": 0.0,
+      "mode": "rules_only"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+name: 🎯 Score correction
+description: Disagree with how Aegis scored an existing fixture? Propose a band change here.
+title: "[score-correction] <fixture_id>"
+labels: ["eval", "calibration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template when you think one of the **existing 50 anchor fixtures** has the wrong expected band.
+
+        For *new* PRDs the analyzer scored wrong, use the [Fixture submission](fixture_submission.yml) template instead.
+
+  - type: input
+    id: fixture_id
+    attributes:
+      label: Fixture ID
+      description: The exact ID from `eval/anchors.py` (e.g. `A05_strong_evidence_backed`). Variants share the same anchor.
+      placeholder: "A05_strong_evidence_backed"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: current_band
+    attributes:
+      label: Current expected band (in `anchors.py`)
+      options:
+        - "Incomplete (0-24)"
+        - "Poor (25-39)"
+        - "Weak (40-54)"
+        - "Adequate (55-69)"
+        - "Strong (70-84)"
+        - "Exceptional (85-100)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: proposed_band
+    attributes:
+      label: Proposed expected band
+      options:
+        - "Incomplete (0-24)"
+        - "Poor (25-39)"
+        - "Weak (40-54)"
+        - "Adequate (55-69)"
+        - "Strong (70-84)"
+        - "Exceptional (85-100)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why the band should change
+      description: Specific dimensions and what they should score. Quote PRD sections if useful.
+      placeholder: |
+        The PRD does cite Q3 NPS data (38% mentions), so the problem-statement
+        dimension should be 16-18 not 11-13. Net effect: total should be 75-85
+        not 70-84.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: How confident are you?
+      options:
+        - "Very confident — I'd put my name to this scoring rubric"
+        - "Reasonably — I've reviewed many PRDs but this is a judgment call"
+        - "Worth discussing — I think we should look but I might be wrong"
+    validations:
+      required: true
+
+  - type: textarea
+    id: real_world_evidence
+    attributes:
+      label: Have you seen this pattern in real PRDs?
+      description: Optional but helpful. Patterns that recur in real-world PRDs are higher priority for re-calibration.
+    validations:
+      required: false
