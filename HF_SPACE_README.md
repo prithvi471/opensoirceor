@@ -8,7 +8,7 @@ sdk_version: 4.44.0
 app_file: app.py
 pinned: false
 license: apache-2.0
-short_description: Score your PRD on a 100-point rubric. Free, deterministic, no signup.
+short_description: Score your PRD on a 100-point rubric. Free, no signup.
 ---
 
 # Aegis PM — Hosted PRD Scorer
