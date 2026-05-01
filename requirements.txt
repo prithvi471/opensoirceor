@@ -14,7 +14,9 @@ python-dotenv>=1.0.0,<2.0
 # ── Test / eval ──
 pytest>=7.0,<9.0
 
-# ── Hosted demo (only needed if you deploy app.py — Gradio for HF Spaces) ──
-# Gradio 5.x — major version rewrite with stable Python 3.12+ support.
-# Gradio 4.x had brittle Jinja2/Starlette compatibility on HF Spaces' 3.12 containers.
-gradio>=5.0,<6.0
+# ── Hosted demo (HF Spaces) ──
+# Streamlit is the deployed demo (streamlit_app.py). HF Spaces ships
+# pre-built Streamlit containers that work reliably across Python versions.
+# Gradio (app.py) is kept for local-only use; uncomment if you want it.
+streamlit>=1.30,<2.0
+# gradio>=5.0,<6.0
